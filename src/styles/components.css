@@ -1,0 +1,178 @@
+/* Buttons (min 44px touch target) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sharp);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn--primary {
+  background-color: var(--accent-risk);
+  color: #ffffff;
+  border-color: var(--accent-risk);
+}
+
+.btn--primary:hover {
+  background-color: var(--accent-risk-hover);
+  border-color: var(--accent-risk-hover);
+}
+
+.btn--outline-dark {
+  background-color: transparent;
+  color: var(--ink-on-dark);
+  border-color: var(--border-on-dark);
+}
+
+.btn--outline-dark:hover {
+  background-color: var(--bg-obsidian-elevated);
+  border-color: var(--ink-on-dark-muted);
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn--outline-light:hover {
+  background-color: var(--bg-stone);
+}
+
+/* Research Editorial Tables */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  text-align: left;
+  min-width: 580px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+.data-table thead th {
+  background-color: var(--bg-stone);
+  font-weight: 700;
+  color: var(--ink-primary);
+  border-bottom: 2px solid var(--border-strong);
+}
+
+.data-table tbody tr:last-child td,
+.data-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.data-table tbody th {
+  font-weight: 600;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+}
+
+.data-table .sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: inherit;
+  border-right: 1px solid var(--border-hairline);
+}
+
+.data-table thead .sticky-col {
+  background-color: var(--bg-stone);
+  z-index: 3;
+}
+
+/* Tablist Controls */
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--space-6);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
+
+.tab-btn[aria-selected='true'],
+.tab-btn[aria-pressed='true'] {
+  background: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+  border-color: var(--bg-obsidian);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* Accessible details/summary data fallback */
+.data-details {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+  padding-top: var(--space-3);
+}
+
+.data-details summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.data-details summary:hover {
+  color: var(--ink-primary);
+}
+
+/* Card surface */
+.editorial-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+}
+
+@media (max-width: 767px) {
+  .editorial-card {
+    padding: var(--space-4);
+  }
+}
+

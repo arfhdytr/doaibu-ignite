@@ -1,0 +1,151 @@
+---
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  src: string | null;
+  alt: string;
+  title: string;
+  caption: string;
+  sourceNote?: string;
+  expectedItems?: string[];
+}
+
+const { src, alt, title, caption, sourceNote, expectedItems = [] } = Astro.props;
+---
+
+<figure class="figure-frame">
+  <div class="figure-frame__head">
+    <span class="figure-frame__title">{title}</span>
+    <StatusBadge variant={src ? 'verified' : 'tbd'} label={src ? 'Hasil Aktual' : 'Slot Output: TBD'} />
+  </div>
+
+  {
+    src ? (
+      <div class="figure-frame__media">
+        <img src={src} alt={alt} loading="lazy" decoding="async" />
+      </div>
+    ) : (
+      <div class="figure-frame__placeholder" role="region" aria-label={alt}>
+        <div class="figure-frame__blueprint" aria-hidden="true">
+          <svg viewBox="0 0 420 140" fill="none">
+            <line x1="36" y1="114" x2="392" y2="114" stroke="#8C887E" stroke-width="1.2" />
+            <line x1="36" y1="22" x2="36" y2="114" stroke="#8C887E" stroke-width="1.2" />
+            <line x1="36" y1="54" x2="392" y2="54" stroke="#D4CFC3" stroke-dasharray="4 4" />
+            <line x1="36" y1="84" x2="392" y2="84" stroke="#D4CFC3" stroke-dasharray="4 4" />
+            <rect x="64" y="64" width="38" height="50" stroke="#1D4E89" stroke-width="1.4" stroke-dasharray="3 3" />
+            <rect x="132" y="48" width="38" height="66" stroke="#17665E" stroke-width="1.4" stroke-dasharray="3 3" />
+            <rect x="200" y="38" width="38" height="76" stroke="#8F510D" stroke-width="1.4" stroke-dasharray="3 3" />
+            <rect x="268" y="56" width="38" height="58" stroke="#6E6B63" stroke-width="1.4" stroke-dasharray="3 3" />
+            <rect x="336" y="72" width="38" height="42" stroke="#6E6B63" stroke-width="1.4" stroke-dasharray="3 3" />
+          </svg>
+        </div>
+        <p class="figure-frame__placeholder-lead">
+          Output grafik belum diekspor ke <code>public/images/results/</code>.
+        </p>
+        {expectedItems.length > 0 && (
+          <ul class="figure-frame__expected">
+            {expectedItems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    )
+  }
+
+  <figcaption class="figure-frame__caption">
+    <span>{caption}</span>
+    {sourceNote && <span class="figure-frame__source font-mono">{sourceNote}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .figure-frame {
+    margin: 0;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .figure-frame__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+    background: var(--bg-stone);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .figure-frame__title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .figure-frame__media {
+    padding: 1rem;
+    background: var(--bg-surface);
+  }
+
+  .figure-frame__media img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sharp);
+  }
+
+  .figure-frame__placeholder {
+    padding: 1.5rem 1.25rem;
+    background: var(--bg-paper);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .figure-frame__blueprint svg {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .figure-frame__placeholder-lead {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    text-align: center;
+  }
+
+  .figure-frame__expected {
+    margin: 0 auto;
+    padding-left: 1.2rem;
+    max-width: 56ch;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .figure-frame__expected li + li {
+    margin-top: 0.25rem;
+  }
+
+  .figure-frame__caption {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    background: var(--bg-surface);
+  }
+
+  .figure-frame__source {
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+  }
+</style>
+

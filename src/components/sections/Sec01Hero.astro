@@ -1,0 +1,278 @@
+---
+import { SITE_META } from '../../data/site';
+
+const spectrumNodes = [
+  { y: 26, endX: 250, color: '#1D4E89', label: 'Regulasi & Etika' },
+  { y: 58, endX: 295, color: '#17665E', label: 'Kreativitas & Sosial' },
+  { y: 90, endX: 340, color: '#8F510D', label: 'Kompleksitas Skill' },
+  { y: 122, endX: 385, color: '#F06A54', label: 'Kematangan Alat AI' },
+  { y: 154, endX: 422, color: '#F06A54', label: 'Repetisi & Otomatisasi' },
+];
+---
+
+<section id="hero" class="hero surface-dark" data-chapter="hero" data-chapter-num="01" data-chapter-label="Hero">
+  <div class="container hero__container has-rail-clearance">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="hero__kicker font-mono" data-hero-anim>{SITE_META.competitionLabel}</p>
+        <h1 class="heading-hero hero__title" data-hero-anim>
+          Indonesia 2030:<br />Siapa yang Tergantikan AI?
+        </h1>
+        <p class="text-lead hero__subtitle" data-hero-anim>
+          Memprediksi <code>automation_risk_score</code> pada 40.000 profil pekerjaan untuk membantu memprioritaskan anggaran Program Reskilling Nasional secara objektif, terukur, dan dapat dijelaskan.
+        </p>
+
+        <div class="hero__actions" data-hero-anim>
+          <a href="#challenge" class="btn btn--primary">Mulai Membaca Laporan</a>
+          <a href="#models" class="btn btn--outline-dark">Langsung ke Perbandingan Model</a>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-label="Diagram spektrum 24 fitur menuju skor risiko otomatisasi 0.00 hingga 1.00">
+        <div class="hero__visual-frame">
+          <div class="hero__visual-head font-mono">
+            <span>24 FITUR PROFIL PEKERJAAN</span>
+            <span>TARGET: 0.00 - 1.00</span>
+          </div>
+
+          <svg class="hero__svg" viewBox="0 0 460 220" fill="none" role="img" aria-labelledby="hero-svg-title">
+            <title id="hero-svg-title">Spektrum Konvergensi 24 Fitur Menuju Skor Risiko Otomatisasi</title>
+            <!-- Subtle horizontal guide lines -->
+            <line x1="20" y1="184" x2="440" y2="184" stroke="#384149" stroke-width="1.2" />
+
+            <!-- 24 fine input ticks on the left representing 24 predictor features -->
+            {
+              Array.from({ length: 24 }).map((_, i) => {
+                const yPos = 16 + i * 6.8;
+                return (
+                  <line
+                    x1="20"
+                    y1={yPos}
+                    x2="46"
+                    y2={yPos}
+                    stroke={i % 5 === 0 ? '#F06A54' : '#5B6268'}
+                    stroke-width="1.2"
+                  />
+                );
+              })
+            }
+
+            <!-- Thematic feature vectors converging onto automation_risk_score spectrum -->
+            {
+              spectrumNodes.map((node) => (
+                <g>
+                  <path
+                    d={`M 56 ${node.y} C 130 ${node.y}, 150 ${node.y}, ${node.endX} ${node.y}`}
+                    stroke={node.color}
+                    stroke-width="2"
+                    data-hero-line
+                  />
+                  <line
+                    x1={node.endX}
+                    y1={node.y}
+                    x2={node.endX}
+                    y2="184"
+                    stroke={node.color}
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                    opacity="0.7"
+                  />
+                  <circle cx={node.endX} cy={node.y} r="4.5" fill={node.color} />
+                  <text x="62" y={node.y - 6} fill="#C2C8CE" font-size="10.5" font-family="Plus Jakarta Sans">
+                    {node.label}
+                  </text>
+                </g>
+              ))
+            }
+
+            <!-- Risk axis scale ticks -->
+            <line x1="20" y1="178" x2="20" y2="190" stroke="#C2C8CE" stroke-width="1.2" />
+            <line x1="230" y1="178" x2="230" y2="190" stroke="#C2C8CE" stroke-width="1.2" />
+            <line x1="440" y1="178" x2="440" y2="190" stroke="#F06A54" stroke-width="1.6" />
+
+            <text x="20" y="207" fill="#C2C8CE" font-size="10.5" font-family="IBM Plex Mono">0.00 · Rendah</text>
+            <text x="230" y="207" text-anchor="middle" fill="#C2C8CE" font-size="10.5" font-family="IBM Plex Mono">0.50 · Transisi</text>
+            <text x="440" y="207" text-anchor="end" fill="#F06A54" font-size="10.5" font-family="IBM Plex Mono">1.00 · Risiko Tinggi</text>
+          </svg>
+
+          <p class="hero__visual-note text-meta">
+            Ilustrasi konseptual spektrum regresi <code>automation_risk_score</code> (bukan nilai prediksi aktual).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__meta-bar" data-hero-anim>
+      <div class="hero__meta-item">
+        <span class="hero__meta-label font-mono">TIM PENYUSUN</span>
+        <span class="hero__meta-val">{SITE_META.teamName}</span>
+      </div>
+      <div class="hero__meta-item">
+        <span class="hero__meta-label font-mono">ANGGOTA</span>
+        <span class="hero__meta-val">{SITE_META.teamMembers}</span>
+      </div>
+      <div class="hero__meta-item">
+        <span class="hero__meta-label font-mono">CAKUPAN DATA</span>
+        <span class="hero__meta-val">40.000 Profil · 24 Fitur · 3 Paradigma Model</span>
+      </div>
+      <div class="hero__scroll-cue">
+        <a href="#challenge" class="hero__scroll-link font-mono">
+          <span>Gulir ke Bab 02</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M7 2v10m0 0L3.5 8.5M7 12l3.5-3.5" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: min(100svh, 880px);
+    display: flex;
+    align-items: stretch;
+    padding-block: clamp(2.75rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--border-on-dark);
+  }
+
+  .hero__container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(2.25rem, 5vw, 4rem);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+    margin-block: auto;
+  }
+
+  .hero__kicker {
+    margin: 0 0 1.25rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--accent-risk-dark);
+  }
+
+  .hero__title {
+    margin: 0 0 1.5rem;
+    color: var(--ink-on-dark);
+  }
+
+  .hero__subtitle {
+    margin: 0 0 2rem;
+    max-width: 58ch;
+  }
+
+  .hero__subtitle code {
+    color: var(--ink-on-dark);
+    background: var(--bg-obsidian-elevated);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-sharp);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .hero__visual-frame {
+    background: var(--bg-obsidian-elevated);
+    border: 1px solid var(--border-on-dark);
+    border-radius: var(--radius-card);
+    padding: 1.25rem;
+  }
+
+  .hero__visual-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.74rem;
+    color: var(--ink-on-dark-muted);
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-on-dark);
+  }
+
+  .hero__svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero__visual-note {
+    margin: 0.75rem 0 0;
+    font-size: 0.8rem;
+  }
+
+  .hero__meta-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 1rem 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-on-dark);
+    align-items: end;
+  }
+
+  .hero__meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .hero__meta-label {
+    font-size: 0.74rem;
+    color: var(--ink-on-dark-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .hero__meta-val {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-on-dark);
+  }
+
+  .hero__scroll-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    font-size: 0.82rem;
+    color: var(--accent-risk-dark);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .hero__scroll-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1023px) {
+    .hero {
+      min-height: auto;
+    }
+
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero__meta-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero__meta-bar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+

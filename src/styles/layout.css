@@ -1,0 +1,89 @@
+.container {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-band {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.section-band--lg {
+  padding-block: var(--section-py-lg);
+}
+
+.surface-paper {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+}
+
+.surface-white {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.surface-stone {
+  background-color: var(--bg-stone);
+  color: var(--ink-primary);
+}
+
+.surface-dark {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+}
+
+.rule-top {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.surface-dark .rule-top {
+  border-top-color: var(--border-on-dark);
+}
+
+/* Grid primitives with min-width: 0 to prevent child overflow */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+@media (max-width: 1023px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+/* Reserve clear space from desktop side chapter rail on wide screens */
+@media (min-width: 1280px) {
+  .has-rail-clearance {
+    padding-right: clamp(2.5rem, 4.5vw, 4.25rem);
+  }
+}
+

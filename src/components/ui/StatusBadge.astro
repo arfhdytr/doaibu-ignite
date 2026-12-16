@@ -1,0 +1,45 @@
+---
+interface Props {
+  variant: 'tbd' | 'verified' | 'hypothesis';
+  label: string;
+}
+
+const { variant, label } = Astro.props;
+---
+
+<span class:list={['status-badge', `status-badge--${variant}`]}>
+  {label}
+</span>
+
+<style>
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sharp);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.3;
+    border: 1px solid transparent;
+  }
+
+  .status-badge--tbd {
+    background-color: var(--status-tbd-bg);
+    color: var(--status-tbd-ink);
+    border-color: var(--border-subtle);
+  }
+
+  .status-badge--verified {
+    background-color: var(--status-verified-bg);
+    color: var(--status-verified-ink);
+    border-color: var(--model-dl);
+  }
+
+  .status-badge--hypothesis {
+    background-color: var(--status-hypothesis-bg);
+    color: var(--status-hypothesis-ink);
+    border-color: var(--model-ml);
+  }
+</style>
+

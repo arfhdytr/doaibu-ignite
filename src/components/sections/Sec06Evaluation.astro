@@ -1,0 +1,321 @@
+---
+import SectionHeader from '../storytelling/SectionHeader.astro';
+import NarrativeBridge from '../storytelling/NarrativeBridge.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import ChartFrame from '../ui/ChartFrame.astro';
+import FigureFrame from '../ui/FigureFrame.astro';
+import evalData from '../../data/evaluation.json';
+
+const isCompleted = evalData.status === 'completed';
+---
+
+<section
+  id="evaluation"
+  class="section-band surface-white rule-top"
+  data-chapter="evaluation"
+  data-chapter-num="06"
+  data-chapter-label="Evaluasi"
+>
+  <div class="container has-rail-clearance">
+    <SectionHeader
+      number="06"
+      label="Model Evaluation"
+      title="The Verdict: Mengukur Performa Model"
+      lead="Evaluasi menyeluruh berbasis 5-Fold Stratified CV mencakup akurasi regresi, kalibrasi prediksi, analisis residual, pemeriksaan overfitting, dan efisiensi komputasi."
+    />
+
+    <!-- Metric Definitions Strip -->
+    <div class="grid-4 metric-guide" data-reveal>
+      {
+        evalData.metricsGuide.map((m) => (
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__symbol font-mono">{m.symbol}</span>
+              <span class="metric-card__dir font-mono">{m.direction}</span>
+            </div>
+            <h3 class="metric-card__name">{m.name}</h3>
+            <p class="metric-card__desc">{m.policyMeaning}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- 5-Tab Evaluation Showcase -->
+    <div class="eval-stage" data-tab-group="evaluation" data-reveal>
+      <div class="eval-stage__head">
+        <div>
+          <h3 class="heading-sub">Diagnostik & Bukti Evaluasi</h3>
+          <p class="text-meta">
+            Beralih antar lima sudut pandang evaluasi untuk meninjau performa absolut, kestabilan fold, dan efisiensi model.
+          </p>
+        </div>
+        <StatusBadge variant={isCompleted ? 'verified' : 'tbd'} label={isCompleted ? 'Data Final' : 'Menunggu Hasil CV: TBD'} />
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Panel diagnostik evaluasi model">
+        {
+          evalData.tabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              class="tab-btn"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${tab.id}`}
+              data-tab-trigger={tab.id}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        evalData.tabs.map((tab, idx) => (
+          <div
+            id={`panel-${tab.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${tab.id}`}
+            class="tab-panel eval-panel"
+            data-tab-panel={tab.id}
+            hidden={idx !== 0}
+          >
+            <div class="eval-panel__grid">
+              <div class="eval-panel__visual">
+                {tab.kind === 'chart' ? (
+                  <ChartFrame
+                    chartId="eval-cv-chart"
+                    chartKind="eval-cv"
+                    title={tab.title}
+                    question="Model kandidat mana yang mencapai galat validasi 5-Fold paling rendah dan paling stabil?"
+                    status={isCompleted && evalData.cvLeaderboard.length > 0 ? 'ready' : 'tbd'}
+                    payload={evalData}
+                    sourceFile="src/data/evaluation.json"
+                  >
+                    <div slot="table" class="table-scroll">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Model</th>
+                            <th scope="col">Paradigma</th>
+                            <th scope="col">MAE</th>
+                            <th scope="col">MSE</th>
+                            <th scope="col">RMSE</th>
+                            <th scope="col">R²</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {evalData.cvLeaderboard.length > 0 ? (
+                            evalData.cvLeaderboard.map((row: any) => (
+                              <tr>
+                                <th scope="row">{row.model}</th>
+                                <td>{row.paradigm}</td>
+                                <td class="font-mono">{row.mae}</td>
+                                <td class="font-mono">{row.mse}</td>
+                                <td class="font-mono">{row.rmse}</td>
+                                <td class="font-mono">{row.r2}</td>
+                              </tr>
+                            ))
+                          ) : (
+                            <tr>
+                              <td colspan="6" class="font-mono">
+                                TBD: Belum ada entri 5-Fold CV leaderboard di src/data/evaluation.json.
+                              </td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  </ChartFrame>
+                ) : (
+                  <FigureFrame
+                    src={tab.figurePath}
+                    alt={tab.title}
+                    title={tab.title}
+                    caption={tab.caption}
+                    sourceNote="src/data/evaluation.json"
+                    expectedItems={tab.analysisNotes}
+                  />
+                )}
+              </div>
+
+              <aside class="editorial-card eval-panel__notes">
+                <p class="font-mono eval-panel__kicker">PANDUAN INTERPRETASI</p>
+                <h4 class="eval-panel__title">{tab.title}</h4>
+                <p class="eval-panel__caption">{tab.caption}</p>
+                <ul class="eval-panel__list">
+                  {tab.analysisNotes.map((note) => (
+                    <li>{note}</li>
+                  ))}
+                </ul>
+              </aside>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Selected Model Verdict Lock -->
+    <div class="verdict-box" data-reveal>
+      <div class="verdict-box__head">
+        <span class="font-mono verdict-box__eyebrow">KEPUTUSAN MODEL TERPILIH</span>
+        <StatusBadge
+          variant={isCompleted ? 'verified' : 'tbd'}
+          label={isCompleted ? 'Model Ditetapkan' : 'Status Terkunci: TBD'}
+        />
+      </div>
+      <h3 class="heading-sub verdict-box__name">{evalData.selectedModel.name}</h3>
+      <p class="verdict-box__rationale">{evalData.selectedModel.rationale}</p>
+    </div>
+
+    <NarrativeBridge
+      nextId="xai"
+      nextLabel="Bagian 07: Explainable AI"
+      text="Skor metrik membuktikan seberapa akurat prediksi model. Namun untuk kebijakan reskilling, kita harus membuka alasan di balik setiap skor risiko."
+    />
+  </div>
+</section>
+
+<style>
+  .metric-guide {
+    margin-bottom: var(--space-12);
+  }
+
+  .metric-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .metric-card__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .metric-card__symbol {
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--accent-risk);
+  }
+
+  .metric-card__dir {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    text-align: right;
+  }
+
+  .metric-card__name {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .metric-card__desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  .eval-stage__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .eval-stage__head p {
+    margin: 0.3rem 0 0;
+  }
+
+  .eval-panel__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .eval-panel__kicker {
+    margin: 0 0 0.5rem;
+    font-size: 0.76rem;
+    color: var(--accent-risk);
+  }
+
+  .eval-panel__title {
+    margin: 0 0 0.65rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+
+  .eval-panel__caption {
+    margin: 0 0 0.95rem;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .eval-panel__list {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .eval-panel__list li + li {
+    margin-top: 0.45rem;
+  }
+
+  .verdict-box {
+    margin-top: var(--space-12);
+    padding: var(--space-6);
+    background: var(--bg-paper);
+    border: 2px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+  }
+
+  .verdict-box__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .verdict-box__eyebrow {
+    font-size: 0.8rem;
+    color: var(--accent-risk);
+    letter-spacing: 0.05em;
+  }
+
+  .verdict-box__name {
+    margin: 0 0 0.5rem;
+  }
+
+  .verdict-box__rationale {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 74ch;
+  }
+
+  @media (max-width: 1023px) {
+    .eval-panel__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .verdict-box {
+      padding: var(--space-4);
+    }
+  }
+</style>
+

@@ -1,0 +1,194 @@
+---
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  chartId: string;
+  chartKind: 'model-tradeoff' | 'eval-cv' | 'feature-importance';
+  title: string;
+  question: string;
+  status: 'ready' | 'tbd' | 'empty' | 'error';
+  payload: unknown;
+  sourceFile: string;
+  tableSummaryLabel?: string;
+}
+
+const {
+  chartId,
+  chartKind,
+  title,
+  question,
+  status,
+  payload,
+  sourceFile,
+  tableSummaryLabel = 'Lihat data dalam bentuk tabel (aksesibilitas)',
+} = Astro.props;
+
+const badgeMap = {
+  ready: { variant: 'verified' as const, label: 'Data Aktual' },
+  tbd: { variant: 'tbd' as const, label: 'Menunggu Data: TBD' },
+  empty: { variant: 'tbd' as const, label: 'Belum Ada Entri' },
+  error: { variant: 'tbd' as const, label: 'Format Tidak Valid' },
+};
+---
+
+<div class="chart-frame" data-chart-frame={chartId} data-chart-kind={chartKind} data-chart-status={status}>
+  <div class="chart-frame__header">
+    <div>
+      <h3 class="chart-frame__title">{title}</h3>
+      <p class="chart-frame__question">{question}</p>
+    </div>
+    <div class="chart-frame__controls">
+      <slot name="controls" />
+      <StatusBadge variant={badgeMap[status].variant} label={badgeMap[status].label} />
+    </div>
+  </div>
+
+  <div class="chart-frame__stage">
+    {
+      status === 'ready' ? (
+        <div class="chart-frame__canvas-wrap">
+          <canvas id={chartId} aria-label={title} role="img"></canvas>
+          <p class="chart-frame__error" data-chart-error hidden>
+            Grafik gagal dirender di browser. Silakan buka tabel data di bawah sebagai alternatif.
+          </p>
+        </div>
+      ) : (
+        <div class="chart-frame__tbd" role="status">
+          <div class="chart-frame__axes-preview" aria-hidden="true">
+            <svg viewBox="0 0 460 150" fill="none">
+              <line x1="44" y1="120" x2="432" y2="120" stroke="#6E6B63" stroke-width="1.3" />
+              <line x1="44" y1="20" x2="44" y2="120" stroke="#6E6B63" stroke-width="1.3" />
+              <line x1="44" y1="54" x2="432" y2="54" stroke="#D4CFC3" stroke-dasharray="4 4" />
+              <line x1="44" y1="87" x2="432" y2="87" stroke="#D4CFC3" stroke-dasharray="4 4" />
+              <circle cx="135" cy="74" r="8" stroke="#1D4E89" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="242" cy="58" r="8" stroke="#17665E" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="344" cy="66" r="8" stroke="#8F510D" stroke-width="2" stroke-dasharray="3 2" />
+              <text x="135" y="138" text-anchor="middle" fill="#454C52" font-size="11" font-family="IBM Plex Mono">ML (TBD)</text>
+              <text x="242" y="138" text-anchor="middle" fill="#454C52" font-size="11" font-family="IBM Plex Mono">DL (TBD)</text>
+              <text x="344" y="138" text-anchor="middle" fill="#454C52" font-size="11" font-family="IBM Plex Mono">TabFM (TBD)</text>
+            </svg>
+          </div>
+          <p class="chart-frame__tbd-title">
+            {status === 'empty'
+              ? 'Belum ada entri eksperimen yang dimasukkan.'
+              : 'Grafik interaktif siap aktif otomatis setelah hasil eksperimen 5-Fold CV diisi.'}
+          </p>
+          <p class="chart-frame__tbd-action">
+            Perbarui <code>{sourceFile}</code> lalu ubah status ke <code>"completed"</code> untuk merender data aktual secara langsung tanpa mengubah kode UI.
+          </p>
+        </div>
+      )
+    }
+  </div>
+
+  <script type="application/json" data-chart-payload={chartId} set:html={JSON.stringify(payload)}></script>
+
+  <details class="data-details chart-frame__details">
+    <summary>{tableSummaryLabel}</summary>
+    <div class="chart-frame__fallback-slot">
+      <slot name="table" />
+    </div>
+  </details>
+</div>
+
+<style>
+  .chart-frame {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+    min-width: 0;
+  }
+
+  .chart-frame__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .chart-frame__title {
+    margin: 0 0 0.25rem;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .chart-frame__question {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+
+  .chart-frame__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .chart-frame__canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 260px;
+  }
+
+  @media (max-width: 767px) {
+    .chart-frame {
+      padding: var(--space-4);
+    }
+
+    .chart-frame__canvas-wrap {
+      aspect-ratio: 4 / 3;
+      min-height: 240px;
+    }
+  }
+
+  .chart-frame__tbd {
+    background: var(--bg-paper);
+    border: 1px dashed var(--border-subtle);
+    border-radius: var(--radius-sharp);
+    padding: var(--space-6) var(--space-4);
+    text-align: center;
+  }
+
+  .chart-frame__axes-preview svg {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    margin: 0 auto var(--space-4);
+  }
+
+  .chart-frame__tbd-title {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--ink-primary);
+  }
+
+  .chart-frame__tbd-action {
+    margin: 0 auto;
+    max-width: 58ch;
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+  }
+
+  .chart-frame__error {
+    margin: var(--space-4) 0 0;
+    padding: 0.75rem 1rem;
+    background: var(--accent-risk-tint);
+    color: var(--accent-risk);
+    border: 1px solid var(--accent-risk);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .chart-frame__fallback-slot {
+    margin-top: var(--space-3);
+  }
+</style>
+

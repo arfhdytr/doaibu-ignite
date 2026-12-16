@@ -1,0 +1,375 @@
+---
+import SectionHeader from '../storytelling/SectionHeader.astro';
+import NarrativeBridge from '../storytelling/NarrativeBridge.astro';
+import CalloutBox from '../ui/CalloutBox.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import { CV_CONFIG, PREP_BRANCHES, PREP_DECISIONS } from '../../data/preprocessing';
+---
+
+<section
+  id="preparation"
+  class="section-band surface-stone rule-top"
+  data-chapter="preparation"
+  data-chapter-num="04"
+  data-chapter-label="Preparasi"
+>
+  <div class="container has-rail-clearance">
+    <SectionHeader
+      number="04"
+      label="Data Preparation"
+      title="Dari Data Mentah Menjadi Data Siap Model"
+      lead="Satu protokol 5-Fold Stratified CV bersama yang bercabang ke tiga jalur preprocessing paralel agar perbandingan ML, Deep Learning, dan TabFM berlangsung 100% adil tanpa data leakage."
+    />
+
+    <!-- CV Protocol + Export Placeholder Strip -->
+    <div class="cv-banner" data-reveal>
+      <div class="cv-banner__grid">
+        <div>
+          <span class="font-mono cv-banner__label">PROTOKOL VALIDASI BERSAMA</span>
+          <p class="cv-banner__val">{CV_CONFIG.method} ({CV_CONFIG.stratification})</p>
+        </div>
+        <div>
+          <span class="font-mono cv-banner__label">SEED & REPRODUCIBILITY</span>
+          <p class="cv-banner__val font-mono">SEED = {CV_CONFIG.seed} · N_FOLDS = {CV_CONFIG.folds}</p>
+        </div>
+        <div>
+          <span class="font-mono cv-banner__label">STATUS EKSPOR ARTIFAK</span>
+          <div class="cv-banner__status">
+            <StatusBadge variant="tbd" label="prep/*.parquet & prep_config.json: Placeholder" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive 3-Branch Pipeline Blueprint -->
+    <div class="pipeline-box" data-pipeline-selector data-reveal>
+      <div class="pipeline-box__head">
+        <div>
+          <h3 class="heading-sub">Arsitektur 3 Jalur Preprocessing Paralel</h3>
+          <p class="text-meta">
+            Pilih jalur di bawah untuk menyorot transformasi dan artifak keluarannya pada diagram pipeline.
+          </p>
+        </div>
+        <div class="pipeline-controls" role="group" aria-label="Pilih jalur preprocessing">
+          <button type="button" class="tab-btn" aria-pressed="true" data-pipeline-btn="all">Semua Jalur</button>
+          <button type="button" class="tab-btn" aria-pressed="false" data-pipeline-btn="tree">Jalur tree</button>
+          <button type="button" class="tab-btn" aria-pressed="false" data-pipeline-btn="nn">Jalur nn</button>
+          <button type="button" class="tab-btn" aria-pressed="false" data-pipeline-btn="tabfm">Jalur tabfm</button>
+        </div>
+      </div>
+
+      <!-- Responsive SVG Pipeline Diagram -->
+      <div class="pipeline-svg-wrap">
+        <svg
+          class="pipeline-svg"
+          viewBox="0 0 920 270"
+          fill="none"
+          role="img"
+          aria-labelledby="pipeline-svg-title"
+          data-pipeline-svg
+        >
+          <title id="pipeline-svg-title">Diagram Alir 3 Jalur Preprocessing Paralel (tree, nn, tabfm)</title>
+
+          <!-- Stage 1: Raw CSV -->
+          <rect x="16" y="92" width="166" height="86" rx="6" fill="#FFFFFF" stroke="#121619" stroke-width="1.6" />
+          <text x="30" y="118" fill="#B82E1A" font-size="10.5" font-family="IBM Plex Mono">TAHAP 01 · INGEST</text>
+          <text x="30" y="138" fill="#121619" font-size="13" font-weight="700" font-family="Plus Jakarta Sans">Raw CSV (40.000)</text>
+          <text x="30" y="158" fill="#454C52" font-size="10.5" font-family="IBM Plex Mono">keep_default_na=False</text>
+
+          <!-- Connector 1 -> 2 -->
+          <path d="M182 135 L234 135" stroke="#121619" stroke-width="2" data-pipeline-line />
+
+          <!-- Stage 2: Shared 5-Fold CV -->
+          <rect x="234" y="84" width="194" height="102" rx="6" fill="#FFFFFF" stroke="#121619" stroke-width="1.6" />
+          <text x="248" y="110" fill="#B82E1A" font-size="10.5" font-family="IBM Plex Mono">TAHAP 02 · SPLIT BERSAMA</text>
+          <text x="248" y="132" fill="#121619" font-size="13" font-weight="700" font-family="Plus Jakarta Sans">5-Fold Stratified CV</text>
+          <text x="248" y="152" fill="#454C52" font-size="11" font-family="Plus Jakarta Sans">10 desil target · SEED=42</text>
+          <text x="248" y="170" fill="#5B6268" font-size="10" font-family="IBM Plex Mono">train_meta & test_meta</text>
+
+          <!-- Branch Connectors -->
+          <path d="M428 112 C468 112, 468 46, 512 46" stroke="#1D4E89" stroke-width="2.2" data-pipeline-line data-branch-node="tree" />
+          <path d="M428 135 L512 135" stroke="#17665E" stroke-width="2.2" data-pipeline-line data-branch-node="nn" />
+          <path d="M428 158 C468 158, 468 224, 512 224" stroke="#8F510D" stroke-width="2.2" data-pipeline-line data-branch-node="tabfm" />
+
+          <!-- Branch 1: Tree -->
+          <g data-branch-node="tree">
+            <rect x="512" y="14" width="214" height="64" rx="6" fill="#EAF1F8" stroke="#1D4E89" stroke-width="1.6" />
+            <text x="526" y="36" fill="#1D4E89" font-size="12" font-weight="700" font-family="Plus Jakarta Sans">Jalur tree (ML)</text>
+            <text x="526" y="54" fill="#121619" font-size="10.5" font-family="IBM Plex Mono">ordinal + category + raw num</text>
+            <path d="M726 46 L760 46" stroke="#1D4E89" stroke-width="1.8" data-pipeline-line />
+            <rect x="760" y="22" width="144" height="48" rx="4" fill="#FFFFFF" stroke="#1D4E89" />
+            <text x="772" y="42" fill="#121619" font-size="10.5" font-weight="600" font-family="IBM Plex Mono">X_tree.parquet</text>
+            <text x="772" y="58" fill="#5B6268" font-size="9.5" font-family="IBM Plex Mono">Status: TBD</text>
+          </g>
+
+          <!-- Branch 2: NN -->
+          <g data-branch-node="nn">
+            <rect x="512" y="103" width="214" height="64" rx="6" fill="#E8F3F1" stroke="#17665E" stroke-width="1.6" />
+            <text x="526" y="125" fill="#17665E" font-size="12" font-weight="700" font-family="Plus Jakarta Sans">Jalur nn (Deep Learning)</text>
+            <text x="526" y="143" fill="#121619" font-size="10.5" font-family="IBM Plex Mono">log1p + scaler + idx/one-hot</text>
+            <path d="M726 135 L760 135" stroke="#17665E" stroke-width="1.8" data-pipeline-line />
+            <rect x="760" y="111" width="144" height="48" rx="4" fill="#FFFFFF" stroke="#17665E" />
+            <text x="772" y="131" fill="#121619" font-size="10.5" font-weight="600" font-family="IBM Plex Mono">X_nn_* + .joblib</text>
+            <text x="772" y="147" fill="#5B6268" font-size="9.5" font-family="IBM Plex Mono">Status: TBD</text>
+          </g>
+
+          <!-- Branch 3: TabFM -->
+          <g data-branch-node="tabfm">
+            <rect x="512" y="192" width="214" height="64" rx="6" fill="#F6EFE5" stroke="#8F510D" stroke-width="1.6" />
+            <text x="526" y="214" fill="#8F510D" font-size="12" font-weight="700" font-family="Plus Jakarta Sans">Jalur tabfm (TabFM)</text>
+            <text x="526" y="232" fill="#121619" font-size="10.5" font-family="IBM Plex Mono">raw num + ordinal + str cat</text>
+            <path d="M726 224 L760 224" stroke="#8F510D" stroke-width="1.8" data-pipeline-line />
+            <rect x="760" y="200" width="144" height="48" rx="4" fill="#FFFFFF" stroke="#8F510D" />
+            <text x="772" y="220" fill="#121619" font-size="10.5" font-weight="600" font-family="IBM Plex Mono">X_tabfm.parquet</text>
+            <text x="772" y="236" fill="#5B6268" font-size="9.5" font-family="IBM Plex Mono">Status: TBD</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 3 Branch Detail Cards -->
+      <div class="grid-3 branch-grid">
+        {
+          PREP_BRANCHES.map((branch) => (
+            <article class="editorial-card branch-card" data-branch-card={branch.id} style={`--branch-accent: var(${branch.colorVar});`}>
+              <div class="branch-card__top">
+                <span class="branch-card__tag font-mono">{branch.shortLabel}</span>
+                <h4 class="branch-card__title">{branch.name}</h4>
+              </div>
+              <p class="branch-card__models text-meta">
+                <strong>Model:</strong> {branch.targetModels.join(', ')}
+              </p>
+              <dl class="branch-card__dl">
+                <div>
+                  <dt>Encoding</dt>
+                  <dd>{branch.encoding}</dd>
+                </div>
+                <div>
+                  <dt>Numerik & Scaling</dt>
+                  <dd>{branch.numericHandling}</dd>
+                </div>
+                <div>
+                  <dt>Artifak Output</dt>
+                  <dd class="font-mono">{branch.artifacts.join(' · ')}</dd>
+                </div>
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Preprocessing Decisions Table (Sel 3.1) -->
+    <div class="prep-decisions" data-reveal>
+      <h3 class="heading-sub prep-decisions__title">Keputusan Preprocessing (Notebook 01 Sel 3.1)</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" class="sticky-col">Topik</th>
+              <th scope="col">Keputusan</th>
+              <th scope="col">Alasan Teknis</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              PREP_DECISIONS.map((item) => (
+                <tr>
+                  <th scope="row" class="sticky-col">{item.topic}</th>
+                  <td><strong>{item.decision}</strong></td>
+                  <td>{item.rationale}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Honest Deferred Feature Engineering Note -->
+    <div class="prep-callout" data-reveal>
+      <CalloutBox
+        title="Status Feature Engineering & Feature Selection: Sengaja Ditunda Pasca-Baseline"
+        badgeLabel="Fakta Notebook 01 Sel 3.1"
+        badgeVariant="hypothesis"
+      >
+        <p>
+          Sesuai keputusan metodologis pada Notebook 01, <strong>Feature Engineering belum dijalankan pada tahap preprocessing awal</strong>. Strategi ini menjaga agar model baseline diukur murni pada 24 fitur asli terlebih dahulu, sehingga setiap fitur turunan atau seleksi fitur pada eksperimen lanjutan dapat dibuktikan kontribusinya secara terukur (hasil eksperimen FE/FS: <code>TBD</code>).
+        </p>
+        <p>
+          Daftar aktual <code>LOG_COLS</code>, dimensi akhir <code>X_nn_onehot</code>, serta parameter scaler di <code>prep_config.json</code> berstatus <strong>placeholder</strong> hingga artifak ekspor Kaggle tersedia.
+        </p>
+      </CalloutBox>
+    </div>
+
+    <NarrativeBridge
+      nextId="models"
+      nextLabel="Bagian 05: The Model Battle"
+      text="Dengan tiga jalur data siap model yang berbagi fold CV identik, panggung siap mempertemukan tiga paradigma pemodelan secara setara."
+    />
+  </div>
+</section>
+
+<style>
+  .cv-banner {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+
+  .cv-banner__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .cv-banner__label {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.04em;
+  }
+
+  .cv-banner__val {
+    margin: 0;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .cv-banner__status {
+    margin-top: 0.15rem;
+  }
+
+  .pipeline-box {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+
+  .pipeline-box__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .pipeline-box__head p {
+    margin: 0.3rem 0 0;
+  }
+
+  .pipeline-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .pipeline-svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .pipeline-svg {
+    width: 100%;
+    min-width: 680px;
+    height: auto;
+  }
+
+  .pipeline-svg [data-branch-node] {
+    transition: opacity 0.2s ease;
+  }
+
+  .pipeline-svg[data-active-branch='tree'] [data-branch-node]:not([data-branch-node='tree']),
+  .pipeline-svg[data-active-branch='nn'] [data-branch-node]:not([data-branch-node='nn']),
+  .pipeline-svg[data-active-branch='tabfm'] [data-branch-node]:not([data-branch-node='tabfm']) {
+    opacity: 0.22;
+  }
+
+  .branch-card {
+    border-top: 3px solid var(--branch-accent);
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+
+  .branch-card.is-dimmed {
+    opacity: 0.45;
+  }
+
+  .branch-card__top {
+    margin-bottom: 0.6rem;
+  }
+
+  .branch-card__tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--branch-accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .branch-card__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .branch-card__models {
+    margin: 0 0 0.85rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .branch-card__dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .branch-card__dl dt {
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 0.15rem;
+  }
+
+  .branch-card__dl dd {
+    margin: 0;
+    color: var(--ink-secondary);
+    word-break: break-word;
+  }
+
+  .prep-decisions {
+    margin-bottom: var(--space-8);
+  }
+
+  .prep-decisions__title {
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1023px) {
+    .cv-banner__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cv-banner,
+    .pipeline-box {
+      padding: var(--space-4);
+    }
+  }
+</style>
+

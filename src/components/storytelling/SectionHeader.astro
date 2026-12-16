@@ -1,0 +1,67 @@
+---
+interface Props {
+  number: string;
+  label: string;
+  title: string;
+  lead?: string;
+  dark?: boolean;
+}
+
+const { number, label, title, lead, dark = false } = Astro.props;
+---
+
+<header class:list={['sec-header', dark && 'sec-header--dark']}>
+  <div class="sec-header__meta">
+    <span class="sec-header__num font-mono">BAGIAN {number}</span>
+    <span class="sec-header__sep" aria-hidden="true">/</span>
+    <span class="sec-header__label">{label}</span>
+  </div>
+  <h2 class="heading-section sec-header__title">{title}</h2>
+  {lead && <p class="text-lead sec-header__lead">{lead}</p>}
+</header>
+
+<style>
+  .sec-header {
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--ink-primary);
+    margin-bottom: var(--space-8);
+    max-width: 840px;
+  }
+
+  .sec-header--dark {
+    border-top-color: var(--border-on-dark);
+  }
+
+  .sec-header__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: var(--space-3);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .sec-header--dark .sec-header__meta {
+    color: var(--ink-on-dark-muted);
+  }
+
+  .sec-header__num {
+    color: var(--accent-risk);
+    font-weight: 500;
+  }
+
+  .sec-header--dark .sec-header__num {
+    color: var(--accent-risk-dark);
+  }
+
+  .sec-header__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .sec-header__lead {
+    margin: 0;
+    max-width: 68ch;
+  }
+</style>
+

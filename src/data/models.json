@@ -1,0 +1,121 @@
+{
+  "experimentStatus": "tbd",
+  "lastUpdated": null,
+  "cvProtocol": "5-Fold Stratified CV (10 desil target, SEED=42)",
+  "hypothesisNote": "Kecepatan komputasi dan akurasi ketiga paradigma (ML, DL, TabFM) diperlakukan sebagai hipotesis yang diuji secara setara pada fold identik. Tidak ada pemenang sebelum bukti evaluasi 5-Fold CV lengkap.",
+  "selectedModelId": null,
+  "paradigms": [
+    {
+      "id": "ml",
+      "name": "Conventional Machine Learning",
+      "shortLabel": "ML",
+      "colorVar": "--model-ml",
+      "prepBranch": "tree (X_tree.parquet)",
+      "summary": "Pendekatan machine learning konvensional sebagai baseline dan kandidat utama berbasis pohon keputusan serta regresi linear dengan perhatian pada kestabilan eksperimen dan waktu training.",
+      "algorithms": ["XGBoost", "CatBoost", "LightGBM", "Random Forest", "Linear Regression"],
+      "bestCandidate": "TBD",
+      "config": {
+        "cv": "5-Fold Stratified (SEED=42)",
+        "hardware": "TBD",
+        "tuning": "TBD"
+      },
+      "metrics": {
+        "trainingTimeSec": null,
+        "inferenceTimeSec": null,
+        "mae": null,
+        "mse": null,
+        "rmse": null,
+        "r2": null,
+        "complexity": "TBD"
+      },
+      "visualAsset": {
+        "src": null,
+        "alt": "Slot visualisasi hasil eksperimen Conventional ML (TBD)",
+        "caption": "Menunggu output eksperimen 5-Fold CV Conventional ML."
+      },
+      "strengths": [
+        "Hipotesis awal: efisien pada data tabular menengah dan kuat terhadap fitur campuran tanpa scaling.",
+        "Temuan empiris: TBD (menunggu hasil 5-Fold CV)."
+      ],
+      "limitations": [
+        "Hipotesis awal: pencarian hyperparameter dan pemodelan interaksi halus dapat memerlukan tuning ekstensif.",
+        "Temuan empiris: TBD (menunggu hasil 5-Fold CV)."
+      ]
+    },
+    {
+      "id": "dl",
+      "name": "Deep Learning (Tabular)",
+      "shortLabel": "DL",
+      "colorVar": "--model-dl",
+      "prepBranch": "nn (X_nn_num + X_nn_cat / X_nn_onehot)",
+      "summary": "Pendekatan neural network untuk data tabular dengan pipeline log1p, StandardScaler, serta representasi embedding/one-hot untuk menguji kapasitas representasi dan biaya optimasinya.",
+      "algorithms": ["MLP Tabular", "FT-Transformer", "TabNet"],
+      "bestCandidate": "TBD",
+      "config": {
+        "cv": "5-Fold Stratified (SEED=42)",
+        "hardware": "TBD",
+        "tuning": "TBD"
+      },
+      "metrics": {
+        "trainingTimeSec": null,
+        "inferenceTimeSec": null,
+        "mae": null,
+        "mse": null,
+        "rmse": null,
+        "r2": null,
+        "complexity": "TBD"
+      },
+      "visualAsset": {
+        "src": null,
+        "alt": "Slot visualisasi hasil eksperimen Deep Learning Tabular (TBD)",
+        "caption": "Menunggu output eksperimen 5-Fold CV Deep Learning."
+      },
+      "strengths": [
+        "Hipotesis awal: fleksibel memodelkan fungsi kontinu halus dan interaksi berorde tinggi melalui representasi laten.",
+        "Temuan empiris: TBD (menunggu hasil 5-Fold CV)."
+      ],
+      "limitations": [
+        "Hipotesis awal: lebih sensitif terhadap skala fitur, jadwal learning rate, regularisasi, dan biaya komputasi training.",
+        "Temuan empiris: TBD (menunggu hasil 5-Fold CV)."
+      ]
+    },
+    {
+      "id": "tabfm",
+      "name": "Tabular Foundation Models",
+      "shortLabel": "TabFM",
+      "colorVar": "--model-tabfm",
+      "prepBranch": "tabfm (X_tabfm.parquet)",
+      "summary": "Eksplorasi foundation models khusus data tabular yang memanfaatkan prior pra-latih untuk menguji hipotesis keseimbangan antara kecepatan eksperimen dan akurasi prediksi.",
+      "algorithms": ["TabM", "TabPFN 2.5", "TabDPT", "TabICLv2"],
+      "bestCandidate": "TBD",
+      "config": {
+        "cv": "5-Fold Stratified (SEED=42)",
+        "hardware": "TBD",
+        "tuning": "TBD"
+      },
+      "metrics": {
+        "trainingTimeSec": null,
+        "inferenceTimeSec": null,
+        "mae": null,
+        "mse": null,
+        "rmse": null,
+        "r2": null,
+        "complexity": "TBD"
+      },
+      "visualAsset": {
+        "src": null,
+        "alt": "Slot visualisasi hasil eksperimen Tabular Foundation Models (TBD)",
+        "caption": "Menunggu output eksperimen 5-Fold CV TabFM."
+      },
+      "strengths": [
+        "Hipotesis awal: berpotensi memangkas kebutuhan tuning manual dengan performa kompetitif pada berbagai struktur tabular.",
+        "Temuan empiris: TBD (menunggu hasil 5-Fold CV)."
+      ],
+      "limitations": [
+        "Hipotesis awal: batasan ukuran konteks, kebutuhan memori GPU, dan waktu inferensi pada 32.000-40.000 baris perlu diuji empiris.",
+        "Temuan empiris: TBD (menunggu hasil 5-Fold CV)."
+      ]
+    }
+  ]
+}
+

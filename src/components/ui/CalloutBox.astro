@@ -1,0 +1,67 @@
+---
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  title: string;
+  badgeLabel?: string;
+  badgeVariant?: 'tbd' | 'verified' | 'hypothesis';
+}
+
+const { title, badgeLabel, badgeVariant = 'verified' } = Astro.props;
+---
+
+<aside class="callout-box">
+  <div class="callout-box__head">
+    <h3 class="callout-box__title">{title}</h3>
+    {badgeLabel && <StatusBadge variant={badgeVariant} label={badgeLabel} />}
+  </div>
+  <div class="callout-box__body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+  }
+
+  .callout-box__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .callout-box__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .callout-box__body {
+    font-size: 0.96rem;
+    color: var(--ink-secondary);
+  }
+
+  .callout-box__body :global(p) {
+    margin: 0 0 0.65rem;
+  }
+
+  .callout-box__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 767px) {
+    .callout-box {
+      padding: var(--space-4);
+    }
+  }
+</style>
+

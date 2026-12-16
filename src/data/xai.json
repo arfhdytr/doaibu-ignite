@@ -1,0 +1,53 @@
+{
+  "status": "tbd",
+  "method": "Permutation Importance + SHAP (TreeSHAP / KernelSHAP sesuai model terpilih)",
+  "integrityDisclaimer": "Seluruh urutan ranking fitur, nilai kontribusi SHAP, dan arah pengaruh empiris menunggu model terpilih selesai dievaluasi. Bagian ini menampilkan kerangka interpretasi dan dimensi analisis aktual dari 24 fitur dataset tanpa mengarang temuan.",
+  "topFeatures": [],
+  "steps": [
+    {
+      "step": 1,
+      "kicker": "XAI 01 · Global Importance",
+      "title": "Fitur Apa yang Paling Menentukan Skor Risiko?",
+      "body": "Peringkat global mengukur fitur mana yang paling besar kontribusinya dalam memprediksi automation_risk_score di seluruh 32.000 profil pekerjaan latih. Peringkat final akan diisi setelah evaluasi model terpilih rampung.",
+      "visualType": "bar-chart",
+      "figurePath": null,
+      "caption": "Top-10 Feature Importance (Mean |SHAP| atau kenaikan RMSE Permutation Importance): TBD."
+    },
+    {
+      "step": 2,
+      "kicker": "XAI 02 · Arah & Non-Linearitas Pengaruh (SHAP Summary)",
+      "title": "Mendorong Risiko atau Melindungi Pekerjaan?",
+      "body": "SHAP Summary Plot (Beeswarm) memperlihatkan bukan hanya besar pengaruh, melainkan arahnya: bagaimana nilai tinggi atau rendah pada fitur seperti task_repetition_level, creativity_requirement, ai_tool_maturity_score, dan regulation_strictness_level menggeser prediksi skor risiko.",
+      "visualType": "shap-summary",
+      "figurePath": null,
+      "caption": "SHAP Summary Beeswarm Plot dari model terpilih pada sampel validasi: TBD."
+    },
+    {
+      "step": 3,
+      "kicker": "XAI 03 · Penjelasan Lokal Profil Pekerjaan",
+      "title": "Membaca Alasan di Balik Satu Skor Risiko",
+      "body": "Untuk pembuat kebijakan Program Reskilling Nasional, SHAP lokal (waterfall plot) menerangkan faktor spesifik yang menaikkan atau menahan skor risiko pada contoh profil berisiko tinggi, menengah, dan rendah.",
+      "visualType": "shap-local",
+      "figurePath": null,
+      "caption": "Contoh SHAP Waterfall Plot untuk profil pekerjaan representatif (Risiko Tinggi vs Rendah): TBD."
+    }
+  ],
+  "hypothesizedDimensions": [
+    {
+      "dimension": "Struktur Tugas & Otomatisasi",
+      "features": ["task_repetition_level", "percent_tasks_automatable", "ai_tool_maturity_score"],
+      "question": "Seberapa besar porsi tugas rutin dan kematangan alat AI menggeser skor risiko ke atas? (Hasil empiris: TBD)"
+    },
+    {
+      "dimension": "Keunggulan Manusia (Human Moat)",
+      "features": ["creativity_requirement", "social_interaction_level", "communication_requirement", "team_collaboration_level"],
+      "question": "Apakah kreativitas dan kolaborasi manusia secara konsisten menjadi penahan utama risiko otomatisasi? (Hasil empiris: TBD)"
+    },
+    {
+      "dimension": "Hambatan Institusional & Etika",
+      "features": ["regulation_strictness_level", "ethical_risk_level", "domain_specific_knowledge_level"],
+      "question": "Bagaimana regulasi ketat dan risiko etis memoderasi adopsi AI bahkan saat alat AI sudah matang? (Hasil empiris: TBD)"
+    }
+  ]
+}
+

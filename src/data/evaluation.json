@@ -1,0 +1,98 @@
+{
+  "status": "tbd",
+  "selectedModel": {
+    "name": "TBD (Menunggu Evaluasi Final 5-Fold CV)",
+    "paradigm": "TBD",
+    "rationale": "Penetapan model terpilih dikunci sampai seluruh kandidat ML, DL, dan TabFM menyelesaikan evaluasi pada 5-Fold Stratified CV identik serta lolos pemeriksaan overfitting dan efisiensi komputasi."
+  },
+  "metricsGuide": [
+    {
+      "symbol": "MAE",
+      "name": "Mean Absolute Error",
+      "direction": "Makin rendah makin baik",
+      "policyMeaning": "Rata-rata selisih absolut skor risiko prediksi terhadap skor aktual pada skala 0-1. Mudah diinterpretasikan langsung oleh pembuat kebijakan."
+    },
+    {
+      "symbol": "MSE",
+      "name": "Mean Squared Error",
+      "direction": "Makin rendah makin baik",
+      "policyMeaning": "Rata-rata kuadrat galat yang memberi penalti besar pada kesalahan prediksi ekstrem."
+    },
+    {
+      "symbol": "RMSE",
+      "name": "Root Mean Squared Error",
+      "direction": "Makin rendah makin baik",
+      "policyMeaning": "Akar MSE dalam satuan skor 0-1; penting untuk memastikan profesi berisiko sangat tinggi tidak luput salah prediksi jauh."
+    },
+    {
+      "symbol": "R²",
+      "name": "Coefficient of Determination",
+      "direction": "Mendekati 1.0 makin baik",
+      "policyMeaning": "Proporsi variasi automation_risk_score yang berhasil dijelaskan model dibanding sekadar menebak nilai rata-rata."
+    }
+  ],
+  "cvLeaderboard": [],
+  "tabs": [
+    {
+      "id": "eval-cv",
+      "label": "CV Leaderboard",
+      "title": "Perbandingan Skor 5-Fold Cross-Validation (Mean +/- SD)",
+      "kind": "chart",
+      "figurePath": null,
+      "caption": "Menampilkan MAE, RMSE, dan R² rata-rata lintas 5 fold untuk seluruh kandidat ML, DL, dan TabFM.",
+      "analysisNotes": [
+        "Seluruh model dievaluasi pada partisi fold identik dari train_meta.parquet (TBD).",
+        "Stabilitas standar deviasi antar-fold menjadi kriteria sekunder selain skor rata-rata."
+      ]
+    },
+    {
+      "id": "eval-actual-pred",
+      "label": "Actual vs Predicted",
+      "title": "Kalibrasi Prediksi vs Nilai Aktual automation_risk_score",
+      "kind": "figure",
+      "figurePath": null,
+      "caption": "Scatter plot prediksi Out-of-Fold (OOF) melawan nilai aktual pada rentang 0.00-1.00 beserta garis diagonal ideal y = x.",
+      "analysisNotes": [
+        "Memeriksa apakah model mengalami kompresi prediksi di ujung ekstrem (risiko mendekati 0 atau 1).",
+        "Plot akan diisi langsung dari output OOF model terpilih (TBD)."
+      ]
+    },
+    {
+      "id": "eval-residual",
+      "label": "Residual Analysis",
+      "title": "Distribusi Residual & Pola Galat per Segmen Risiko",
+      "kind": "figure",
+      "figurePath": null,
+      "caption": "Histogram residual (y_actual - y_pred) dan plot residual vs prediksi untuk mendeteksi bias sistematis atau heteroskedastisitas.",
+      "analysisNotes": [
+        "Residual terpusat di sekitar nol tanpa pola kipas menandakan kalibrasi merata di seluruh kelompok pekerjaan.",
+        "Hasil diagnostik residual menunggu evaluasi final (TBD)."
+      ]
+    },
+    {
+      "id": "eval-overfit",
+      "label": "Overfitting Check",
+      "title": "Analisis Generalisasi: Train vs Validation Score per Fold",
+      "kind": "figure",
+      "figurePath": null,
+      "caption": "Perbandingan galat training melawan galat validasi pada 5 fold untuk mendeteksi overfitting maupun underfitting.",
+      "analysisNotes": [
+        "Selisih Train-Val yang sempit dan konsisten di kelima fold menjadi syarat utama pemilihan model.",
+        "Angka Train vs Validation lintas paradigma: TBD."
+      ]
+    },
+    {
+      "id": "eval-compute",
+      "label": "Compute vs Performa",
+      "title": "Efisiensi Waktu Training & Inferensi terhadap Akurasi",
+      "kind": "figure",
+      "figurePath": null,
+      "caption": "Peta komparatif biaya komputasi (detik training & inferensi pada 8.000 baris test) melawan peningkatan akurasi RMSE/R².",
+      "analysisNotes": [
+        "Menguji secara empiris apakah kompleksitas tambahan sepadan dengan penurunan galat yang dicapai.",
+        "Pengukuran durasi standar pada hardware identik: TBD."
+      ]
+    }
+  ]
+}
+

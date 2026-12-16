@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopNav from '../components/layout/TopNav.astro';
+import SideChapterRail from '../components/layout/SideChapterRail.astro';
+import MobileDrawer from '../components/layout/MobileDrawer.astro';
+
+import Sec01Hero from '../components/sections/Sec01Hero.astro';
+import Sec02Challenge from '../components/sections/Sec02Challenge.astro';
+import Sec03KnowTheData from '../components/sections/Sec03KnowTheData.astro';
+import Sec04DataPrep from '../components/sections/Sec04DataPrep.astro';
+import Sec05ModelBattle from '../components/sections/Sec05ModelBattle.astro';
+import Sec06Evaluation from '../components/sections/Sec06Evaluation.astro';
+import Sec07ExplainableAI from '../components/sections/Sec07ExplainableAI.astro';
+import Sec08Conclusion from '../components/sections/Sec08Conclusion.astro';
+
+import { SITE_META } from '../data/site';
+---
+
+<BaseLayout title={SITE_META.title} description={SITE_META.description}>
+  <TopNav />
+  <SideChapterRail />
+  <MobileDrawer />
+
+  <main id="main-content">
+    <Sec01Hero />
+    <Sec02Challenge />
+    <Sec03KnowTheData />
+    <Sec04DataPrep />
+    <Sec05ModelBattle />
+    <Sec06Evaluation />
+    <Sec07ExplainableAI />
+    <Sec08Conclusion />
+  </main>
+
+  <script>
+    import '../scripts/main.js';
+  </script>
+</BaseLayout>
+

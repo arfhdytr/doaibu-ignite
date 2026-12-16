@@ -1,0 +1,350 @@
+---
+import SectionHeader from '../storytelling/SectionHeader.astro';
+import NarrativeBridge from '../storytelling/NarrativeBridge.astro';
+import CalloutBox from '../ui/CalloutBox.astro';
+import ChartFrame from '../ui/ChartFrame.astro';
+import FigureFrame from '../ui/FigureFrame.astro';
+import xaiData from '../../data/xai.json';
+
+const isCompleted = xaiData.status === 'completed';
+---
+
+<section
+  id="xai"
+  class="section-band section-band--lg surface-paper rule-top"
+  data-chapter="xai"
+  data-chapter-num="07"
+  data-chapter-label="XAI"
+>
+  <div class="container has-rail-clearance">
+    <SectionHeader
+      number="07"
+      label="Explainable AI"
+      title="Behind the Prediction: Memahami Keputusan Model"
+      lead="Menelusuri kontribusi 24 karakteristik pekerjaan agar prediksi skor risiko dapat diterjemahkan menjadi intervensi kurikulum reskilling yang nyata."
+    />
+
+    <div class="xai-disclaimer" data-reveal>
+      <CalloutBox
+        title="Integritas Interpretasi Explainable AI"
+        badgeLabel={isCompleted ? 'SHAP Final' : 'Interpretasi Empiris: TBD'}
+        badgeVariant={isCompleted ? 'verified' : 'tbd'}
+      >
+        <p>{xaiData.integrityDisclaimer}</p>
+        <p class="font-mono text-meta">Metode direncanakan: {xaiData.method}</p>
+      </CalloutBox>
+    </div>
+
+    <!-- Sticky Visual Left + 3 Narrative Steps Right (Desktop) / Stacked (Mobile) -->
+    <div class="xai-scrolly" data-scrolly-group="xai">
+      <div class="xai-stage-col">
+        <div class="xai-stage" aria-live="polite">
+          <div class="xai-stage__head">
+            <span class="font-mono xai-stage__label">EKSPLORER EXPLAINABLE AI</span>
+            <div class="xai-stage__stepper" role="group" aria-label="Pilih tampilan visual XAI">
+              {
+                xaiData.steps.map((s, idx) => (
+                  <button
+                    type="button"
+                    class:list={['step-pill font-mono', idx === 0 && 'is-active']}
+                    data-scrolly-jump={s.step}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    0{s.step}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="xai-stage__panel is-active" data-scrolly-visual="1">
+            <ChartFrame
+              chartId="xai-importance-chart"
+              chartKind="feature-importance"
+              title="Peringkat Global Feature Importance (Top-10)"
+              question="Karakteristik pekerjaan mana yang memiliki bobot pengaruh terbesar terhadap automation_risk_score?"
+              status={isCompleted && xaiData.topFeatures.length > 0 ? 'ready' : 'tbd'}
+              payload={xaiData}
+              sourceFile="src/data/xai.json"
+            >
+              <div slot="table" class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Peringkat</th>
+                      <th scope="col">Nama Fitur</th>
+                      <th scope="col">Nilai Pengaruh</th>
+                      <th scope="col">Arah Dominan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {xaiData.topFeatures.length > 0 ? (
+                      xaiData.topFeatures.map((feat: any, i: number) => (
+                        <tr>
+                          <td class="font-mono">{i + 1}</td>
+                          <td><code>{feat.feature}</code></td>
+                          <td class="font-mono">{feat.importance}</td>
+                          <td>{feat.direction}</td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colspan="4" class="font-mono">
+                          TBD: Nilai ranking feature importance / mean |SHAP| menunggu model terpilih.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </ChartFrame>
+          </div>
+
+          <div class="xai-stage__panel" data-scrolly-visual="2" hidden>
+            <FigureFrame
+              src={xaiData.steps[1].figurePath}
+              alt="Slot SHAP Summary Beeswarm Plot (TBD)"
+              title="SHAP Summary Plot (Arah & Sebaran Kontribusi)"
+              caption={xaiData.steps[1].caption}
+              sourceNote="src/data/xai.json"
+              expectedItems={[
+                'Nilai fitur tinggi vs rendah pada sumbu SHAP (positif = mendorong risiko, negatif = menekan risiko).',
+                'Interaksi warna antara nilai fitur dan besarnya pergeseran prediksi skor.',
+              ]}
+            />
+          </div>
+
+          <div class="xai-stage__panel" data-scrolly-visual="3" hidden>
+            <FigureFrame
+              src={xaiData.steps[2].figurePath}
+              alt="Slot SHAP Local Waterfall Plot (TBD)"
+              title="SHAP Local Explanation: Profil Risiko Tinggi vs Rendah"
+              caption={xaiData.steps[2].caption}
+              sourceNote="src/data/xai.json"
+              expectedItems={[
+                'Waterfall kontribusi fitur untuk 1 sampel profesi berisiko tinggi (TBD).',
+                'Waterfall kontribusi fitur untuk 1 sampel profesi berisiko rendah (TBD).',
+              ]}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="xai-steps">
+        {
+          xaiData.steps.map((s, idx) => (
+            <article class:list={['xai-step', idx === 0 && 'is-active']} data-scrolly-step={s.step}>
+              <p class="xai-step__kicker font-mono">{s.kicker}</p>
+              <h3 class="heading-sub xai-step__title">{s.title}</h3>
+              <p class="xai-step__body">{s.body}</p>
+              <p class="xai-step__mobile-note font-mono">{s.caption}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Analytical Dimensions Frame -->
+    <div class="xai-dimensions" data-reveal>
+      <h3 class="heading-sub xai-dimensions__title">Tiga Dimensi Pertanyaan yang Diuji lewat SHAP</h3>
+      <div class="grid-3">
+        {
+          xaiData.hypothesizedDimensions.map((dim) => (
+            <article class="editorial-card dim-card">
+              <h4 class="dim-card__title">{dim.dimension}</h4>
+              <div class="dim-card__tags">
+                {dim.features.map((f) => (
+                  <code class="dim-tag">{f}</code>
+                ))}
+              </div>
+              <p class="dim-card__q">{dim.question}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <NarrativeBridge
+      nextId="conclusion"
+      nextLabel="Bagian 08: Conclusion"
+      text="Dari hasil pemodelan dan pemahaman faktor penentu risiko, bagian penutup merumuskan implikasi konkret bagi masa depan dunia kerja Indonesia 2030."
+    />
+  </div>
+</section>
+
+<style>
+  .xai-disclaimer {
+    margin-bottom: var(--space-8);
+  }
+
+  .xai-scrolly {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .xai-stage-col {
+    position: sticky;
+    top: calc(var(--nav-height) + 28px);
+  }
+
+  .xai-stage {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-card);
+    padding: var(--space-4);
+  }
+
+  .xai-stage__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .xai-stage__label {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .xai-stage__stepper {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .step-pill {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-paper);
+    color: var(--ink-secondary);
+    border-radius: var(--radius-sharp);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .step-pill.is-active {
+    background: var(--bg-obsidian);
+    color: var(--ink-on-dark);
+    border-color: var(--bg-obsidian);
+  }
+
+  .xai-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .xai-step {
+    padding: var(--space-6);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  @media (min-width: 1024px) {
+    .xai-steps {
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .xai-step {
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0.78;
+    }
+
+    .xai-step.is-active {
+      opacity: 1;
+      border-color: var(--ink-primary);
+    }
+  }
+
+  .xai-step__kicker {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    color: var(--accent-risk);
+  }
+
+  .xai-step__title {
+    margin: 0 0 0.7rem;
+  }
+
+  .xai-step__body {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+
+  .xai-step__mobile-note {
+    display: none;
+  }
+
+  .xai-dimensions {
+    margin-top: var(--space-12);
+  }
+
+  .xai-dimensions__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .dim-card__title {
+    margin: 0 0 0.65rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .dim-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .dim-tag {
+    font-size: 0.76rem;
+    padding: 0.18rem 0.45rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sharp);
+    color: var(--ink-primary);
+  }
+
+  .dim-card__q {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 1023px) {
+    .xai-scrolly {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .xai-stage-col {
+      position: static;
+    }
+
+    .xai-step {
+      padding: var(--space-4);
+    }
+
+    .xai-step__mobile-note {
+      display: block;
+      margin: 0.75rem 0 0;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border-hairline);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+  }
+</style>
+

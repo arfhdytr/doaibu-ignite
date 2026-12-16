@@ -1,0 +1,53 @@
+{
+  "status": "tbd",
+  "summaryHighlights": [
+    {
+      "label": "Model Terpilih",
+      "value": "TBD",
+      "detail": "Akan ditetapkan secara objektif berdasarkan hasil 5-Fold Stratified CV dan uji efisiensi komputasi."
+    },
+    {
+      "label": "Performa Evaluasi Final",
+      "value": "RMSE: TBD · R²: TBD",
+      "detail": "Seluruh metrik akhir (MAE, MSE, RMSE, R²) menunggu penyelesaian eksperimen ML, DL, dan TabFM."
+    },
+    {
+      "label": "Faktor Dominan XAI",
+      "value": "TBD",
+      "detail": "Pendorong utama dan penahan risiko otomatisasi akan dirangkum langsung dari hasil analisis SHAP."
+    }
+  ],
+  "policyImplications": [
+    {
+      "title": "Prioritisasi Anggaran Berbasis Ambang Risiko",
+      "body": "Skor kontinu automation_risk_score (0-1) memungkinkan Kementerian Transformasi Tenaga Kerja membagi intervensi berjenjang: prioritas pelatihan intensif untuk kuartil risiko tertinggi, dan pemantauan berkala bagi segmen risiko menengah."
+    },
+    {
+      "title": "Kurikulum Reskilling Berbasis Fitur XAI",
+      "body": "Hasil Explainable AI nantinya menerjemahkan angka prediksi menjadi rancangan kompetensi pelatihan: memperkuat dimensi keterampilan yang terbukti empiris menurunkan kerentanan otomatisasi."
+    },
+    {
+      "title": "Estimasi Kebutuhan Sumber Daya Pelatihan",
+      "body": "Menggabungkan prediksi risiko dengan variabel training_hours_needed dan job_demand_index membantu merancang transisi karier menuju peran berpermintaan tinggi dengan biaya pelatihan terukur."
+    }
+  ],
+  "limitations": [
+    "Dataset berasal dari skenario kompetisi (40.000 profil pekerjaan terstruktur), bukan pencacahan langsung sensus ketenagakerjaan nasional, sehingga penerapan kebijakan riil membutuhkan kalibrasi ulang dengan data lokal.",
+    "Potensi pergeseran distribusi antara data latih dan data dunia nyata (covariate shift) serta laju perkembangan teknologi AI yang dinamis menuntut evaluasi berkala terhadap model.",
+    "Prediksi berada pada tingkat profil karakteristik pekerjaan, bukan keputusan individual atas produktivitas atau kontrak kerja seorang pekerja."
+  ],
+  "recommendations": [
+    "Menjadikan model prediksi risiko sebagai sistem pendukung keputusan (decision support) yang selalu dipadukan dengan kajian sosial-ekonomi dan dialog serikat/industri.",
+    "Melakukan pembaruan data dan kalibrasi model secara berkala (minimal tahunan) seiring berubahnya tingkat kematangan alat AI (ai_tool_maturity_score).",
+    "Mengaudit keadilan prediksi lintas sektor industri dan tingkat pendidikan agar alokasi Program Reskilling Nasional tetap inklusif."
+  ],
+  "closingStatement": "Teknologi AI mengubah komposisi tugas, tetapi arah masa depan dunia kerja Indonesia 2030 ditentukan oleh seberapa cepat dan tepat manusia menyiapkan adaptasi keterampilannya.",
+  "references": [
+    { "label": "Panduan & Skenario Kompetisi Data Science IGNITE 2026", "url": null },
+    { "label": "Notebook Internal Tim: Input Data-Preprocessing.ipynb (CRISP-DM Fase 1-3)", "url": null },
+    { "label": "Astro Documentation (Static Site Generation & Vercel Deployment)", "url": "https://docs.astro.build/en/guides/deploy/vercel/" },
+    { "label": "GSAP ScrollTrigger Documentation", "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/" },
+    { "label": "Quarto Closeread (Konsep Narrative Scrollytelling)", "url": "https://www.gastonsanchez.com/learn-closeread/" }
+  ]
+}
+

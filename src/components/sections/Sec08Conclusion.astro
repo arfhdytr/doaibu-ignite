@@ -1,0 +1,323 @@
+---
+import SectionHeader from '../storytelling/SectionHeader.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import { SITE_META } from '../../data/site';
+import conclusionData from '../../data/conclusion.json';
+
+const isCompleted = conclusionData.status === 'completed';
+---
+
+<section
+  id="conclusion"
+  class="section-band section-band--lg surface-dark"
+  data-chapter="conclusion"
+  data-chapter-num="08"
+  data-chapter-label="Kesimpulan"
+>
+  <div class="container has-rail-clearance">
+    <SectionHeader
+      number="08"
+      label="Conclusion"
+      title="Preparing the Future of Work"
+      lead="Merangkum temuan pemodelan, implikasi nyata bagi Program Reskilling Nasional 2030, limitasi penelitian, dan arah adaptasi tenaga kerja Indonesia."
+      dark
+    />
+
+    <!-- Summary Highlights (TBD until final results) -->
+    <div class="grid-3 conclusion-summary" data-reveal>
+      {
+        conclusionData.summaryHighlights.map((item) => (
+          <article class="dark-card">
+            <div class="dark-card__top">
+              <span class="font-mono dark-card__label">{item.label}</span>
+              <StatusBadge variant={isCompleted ? 'verified' : 'tbd'} label={isCompleted ? 'Final' : 'TBD'} />
+            </div>
+            <p class="dark-card__val font-mono">{item.value}</p>
+            <p class="dark-card__detail">{item.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Policy Implications -->
+    <div class="conclusion-block" data-reveal>
+      <h3 class="heading-sub conclusion-block__title">Implikasi untuk Program Reskilling Nasional</h3>
+      <div class="grid-3">
+        {
+          conclusionData.policyImplications.map((imp, i) => (
+            <article class="dark-card">
+              <span class="font-mono dark-card__num">0{i + 1}</span>
+              <h4 class="dark-card__heading">{imp.title}</h4>
+              <p class="dark-card__detail">{imp.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Limitations & Recommendations -->
+    <div class="grid-2 conclusion-block" data-reveal>
+      <article class="dark-card">
+        <h3 class="heading-sub dark-card__col-title">Limitasi Penelitian</h3>
+        <ul class="dark-list">
+          {conclusionData.limitations.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="dark-card">
+        <h3 class="heading-sub dark-card__col-title">Rekomendasi Strategis</h3>
+        <ul class="dark-list">
+          {conclusionData.recommendations.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+
+    <!-- Closing Statement -->
+    <blockquote class="closing-quote" data-reveal>
+      <p class="font-serif closing-quote__text">"{conclusionData.closingStatement}"</p>
+      <div class="closing-spectrum" aria-hidden="true">
+        <span class="closing-spectrum__seg closing-spectrum__seg--ml"></span>
+        <span class="closing-spectrum__seg closing-spectrum__seg--dl"></span>
+        <span class="closing-spectrum__seg closing-spectrum__seg--tabfm"></span>
+        <span class="closing-spectrum__seg closing-spectrum__seg--risk"></span>
+      </div>
+    </blockquote>
+
+    <!-- Editorial Colophon & References -->
+    <footer class="colophon">
+      <div class="colophon__grid">
+        <div>
+          <p class="font-mono colophon__label">IDENTITAS TIM & PROYEK</p>
+          <p class="colophon__team">{SITE_META.teamName}</p>
+          <p class="colophon__meta">Anggota: {SITE_META.teamMembers}</p>
+          <p class="colophon__meta">Institusi: {SITE_META.institution}</p>
+          <p class="colophon__meta">Sumber Notebook Awal: <code>{SITE_META.notebookSource}</code></p>
+        </div>
+
+        <div>
+          <p class="font-mono colophon__label">REFERENSI & DOKUMENTASI</p>
+          <ul class="ref-list">
+            {
+              conclusionData.references.map((ref) => (
+                <li>
+                  {ref.url ? (
+                    <a href={ref.url} target="_blank" rel="noopener noreferrer">
+                      {ref.label}
+                    </a>
+                  ) : (
+                    <span>{ref.label}</span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="colophon__bottom">
+        <p class="colophon__copy font-mono">DATA SCIENCE IGNITE 2026 · INDONESIA 2030 WEBSTORY</p>
+        <a href="#hero" class="btn btn--outline-dark">Kembali ke Atas</a>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .conclusion-summary {
+    margin-bottom: var(--space-12);
+  }
+
+  .conclusion-block {
+    margin-bottom: var(--space-12);
+  }
+
+  .conclusion-block__title {
+    margin-bottom: var(--space-4);
+    color: var(--ink-on-dark);
+  }
+
+  .dark-card {
+    background: var(--bg-obsidian-elevated);
+    border: 1px solid var(--border-on-dark);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+  }
+
+  .dark-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .dark-card__label,
+  .dark-card__num {
+    font-size: 0.78rem;
+    color: var(--accent-risk-dark);
+    letter-spacing: 0.04em;
+  }
+
+  .dark-card__num {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .dark-card__val {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--ink-on-dark);
+  }
+
+  .dark-card__heading {
+    margin: 0 0 0.55rem;
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--ink-on-dark);
+  }
+
+  .dark-card__col-title {
+    margin: 0 0 0.9rem;
+    color: var(--ink-on-dark);
+  }
+
+  .dark-card__detail {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .dark-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--ink-on-dark-muted);
+    font-size: 0.94rem;
+  }
+
+  .dark-list li + li {
+    margin-top: 0.65rem;
+  }
+
+  .closing-quote {
+    margin: var(--space-12) 0;
+    padding: var(--space-8) 0;
+    border-top: 1px solid var(--border-on-dark);
+    border-bottom: 1px solid var(--border-on-dark);
+  }
+
+  .closing-quote__text {
+    margin: 0 0 var(--space-6);
+    font-size: clamp(1.4rem, 2.7vw, 2.25rem);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--ink-on-dark);
+    max-width: 38ch;
+  }
+
+  .closing-spectrum {
+    display: grid;
+    grid-template-columns: 2fr 2fr 2fr 3fr;
+    height: 4px;
+    max-width: 340px;
+    gap: 4px;
+  }
+
+  .closing-spectrum__seg--ml {
+    background: var(--model-ml);
+  }
+
+  .closing-spectrum__seg--dl {
+    background: var(--model-dl);
+  }
+
+  .closing-spectrum__seg--tabfm {
+    background: var(--model-tabfm);
+  }
+
+  .closing-spectrum__seg--risk {
+    background: var(--accent-risk-dark);
+  }
+
+  .colophon {
+    padding-top: var(--space-4);
+  }
+
+  .colophon__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+  }
+
+  .colophon__label {
+    margin: 0 0 0.65rem;
+    font-size: 0.78rem;
+    color: var(--accent-risk-dark);
+    letter-spacing: 0.05em;
+  }
+
+  .colophon__team {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--ink-on-dark);
+  }
+
+  .colophon__meta {
+    margin: 0 0 0.3rem;
+    font-size: 0.9rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .ref-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .ref-list li + li {
+    margin-top: 0.45rem;
+  }
+
+  .ref-list a {
+    color: var(--ink-on-dark);
+  }
+
+  .ref-list a:hover {
+    color: var(--accent-risk-dark);
+  }
+
+  .colophon__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-on-dark);
+  }
+
+  .colophon__copy {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  @media (max-width: 767px) {
+    .dark-card {
+      padding: var(--space-4);
+    }
+
+    .colophon__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+</style>
+

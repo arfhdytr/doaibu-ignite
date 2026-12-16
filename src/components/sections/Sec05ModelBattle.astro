@@ -1,0 +1,527 @@
+---
+import SectionHeader from '../storytelling/SectionHeader.astro';
+import NarrativeBridge from '../storytelling/NarrativeBridge.astro';
+import CalloutBox from '../ui/CalloutBox.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import ChartFrame from '../ui/ChartFrame.astro';
+import FigureFrame from '../ui/FigureFrame.astro';
+import modelsData from '../../data/models.json';
+
+const isCompleted = modelsData.experimentStatus === 'completed';
+
+const formatMetric = (val: number | null, suffix = '') => {
+  if (val === null || Number.isNaN(val)) return 'TBD';
+  return `${val.toFixed(4)}${suffix}`;
+};
+
+const formatSeconds = (val: number | null) => {
+  if (val === null || Number.isNaN(val)) return 'TBD';
+  return `${val.toFixed(2)} dtk`;
+};
+
+const comparisonRows = [
+  {
+    key: 'trainingTimeSec',
+    label: 'Training Time',
+    values: modelsData.paradigms.map((p) => formatSeconds(p.metrics.trainingTimeSec)),
+  },
+  {
+    key: 'inferenceTimeSec',
+    label: 'Inference Time',
+    values: modelsData.paradigms.map((p) => formatSeconds(p.metrics.inferenceTimeSec)),
+  },
+  {
+    key: 'mae',
+    label: 'MAE',
+    values: modelsData.paradigms.map((p) => formatMetric(p.metrics.mae)),
+  },
+  {
+    key: 'rmse',
+    label: 'RMSE',
+    values: modelsData.paradigms.map((p) => formatMetric(p.metrics.rmse)),
+  },
+  {
+    key: 'r2',
+    label: 'R²',
+    values: modelsData.paradigms.map((p) => formatMetric(p.metrics.r2)),
+  },
+  {
+    key: 'complexity',
+    label: 'Complexity',
+    values: modelsData.paradigms.map((p) => p.metrics.complexity || 'TBD'),
+  },
+];
+---
+
+<section
+  id="models"
+  class="section-band section-band--lg surface-paper rule-top"
+  data-chapter="models"
+  data-chapter-num="05"
+  data-chapter-label="Model"
+>
+  <div class="container has-rail-clearance">
+    <SectionHeader
+      number="05"
+      label="The Model Battle"
+      title="Tiga Pendekatan, Satu Tujuan"
+      lead="Perbandingan objektif Conventional Machine Learning, Deep Learning Tabular, dan Tabular Foundation Models pada 5-Fold Stratified CV identik untuk menguji hipotesis kecepatan dan akurasi."
+    />
+
+    <div class="battle-hypothesis" data-reveal>
+      <CalloutBox
+        title="Prinsip Eksperimen: Hipotesis Diuji, Bukan Pemenang Ditentukan di Awal"
+        badgeLabel={isCompleted ? 'Eksperimen Selesai' : 'Status Eksperimen: TBD'}
+        badgeVariant={isCompleted ? 'verified' : 'hypothesis'}
+      >
+        <p>{modelsData.hypothesisNote}</p>
+        <p class="font-mono text-meta">Protokol: {modelsData.cvProtocol}</p>
+      </CalloutBox>
+    </div>
+
+    <!-- Paradigm Cards Filter (Helpful on Mobile/Tablet, Optional Focus on Desktop) -->
+    <div class="paradigm-arena" data-model-filter-group>
+      <div class="paradigm-arena__bar">
+        <h3 class="heading-sub">Profil Tiga Paradigma Pemodelan</h3>
+        <div class="tablist paradigm-arena__tabs" role="tablist" aria-label="Tampilkan paradigma model">
+          <button type="button" role="tab" class="tab-btn" aria-selected="true" data-model-filter="all">
+            Semua (3)
+          </button>
+          {
+            modelsData.paradigms.map((p) => (
+              <button type="button" role="tab" class="tab-btn" aria-selected="false" data-model-filter={p.id}>
+                {p.shortLabel}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Equal-weight 3-column grid -->
+      <div class="grid-3 paradigm-grid" data-reveal-stagger>
+        {
+          modelsData.paradigms.map((p) => (
+            <article
+              class="editorial-card paradigm-card"
+              data-model-card={p.id}
+              style={`--paradigm-color: var(${p.colorVar});`}
+            >
+              <div class="paradigm-card__header">
+                <div class="paradigm-card__kicker-row">
+                  <span class="paradigm-card__code font-mono">{p.shortLabel}</span>
+                  <StatusBadge
+                    variant={isCompleted ? 'verified' : 'tbd'}
+                    label={isCompleted ? 'Terevaluasi' : 'Hasil: TBD'}
+                  />
+                </div>
+                <h4 class="paradigm-card__name">{p.name}</h4>
+                <p class="paradigm-card__summary">{p.summary}</p>
+              </div>
+
+              <div class="paradigm-card__section">
+                <span class="paradigm-card__label font-mono">ALGORITMA KANDIDAT</span>
+                <ul class="algo-list">
+                  {p.algorithms.map((algo) => (
+                    <li class="font-mono">{algo}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="paradigm-card__metrics">
+                <div class="mini-metric">
+                  <span class="mini-metric__k font-mono">Training</span>
+                  <span class="mini-metric__v font-mono">{formatSeconds(p.metrics.trainingTimeSec)}</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric__k font-mono">Inference</span>
+                  <span class="mini-metric__v font-mono">{formatSeconds(p.metrics.inferenceTimeSec)}</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric__k font-mono">MAE</span>
+                  <span class="mini-metric__v font-mono">{formatMetric(p.metrics.mae)}</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric__k font-mono">RMSE</span>
+                  <span class="mini-metric__v font-mono">{formatMetric(p.metrics.rmse)}</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric__k font-mono">R²</span>
+                  <span class="mini-metric__v font-mono">{formatMetric(p.metrics.r2)}</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric__k font-mono">Kandidat Utama</span>
+                  <span class="mini-metric__v font-mono">{p.bestCandidate}</span>
+                </div>
+              </div>
+
+              <details class="data-details paradigm-card__details">
+                <summary>Konfigurasi, Visualisasi & Catatan ({p.shortLabel})</summary>
+                <div class="paradigm-card__expand">
+                  <dl class="config-dl">
+                    <div>
+                      <dt>Jalur Preprocessing</dt>
+                      <dd class="font-mono">{p.prepBranch}</dd>
+                    </div>
+                    <div>
+                      <dt>Konfigurasi CV / Hardware / Tuning</dt>
+                      <dd>
+                        {p.config.cv} · Hardware: <code>{p.config.hardware}</code> · Tuning: <code>{p.config.tuning}</code>
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div class="paradigm-card__notes-group">
+                    <p class="paradigm-card__subhead">Kelebihan</p>
+                    <ul>
+                      {p.strengths.map((s) => (
+                        <li>{s}</li>
+                      ))}
+                    </ul>
+                    <p class="paradigm-card__subhead">Keterbatasan</p>
+                    <ul>
+                      {p.limitations.map((l) => (
+                        <li>{l}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="paradigm-card__fig">
+                    <FigureFrame
+                      src={p.visualAsset.src}
+                      alt={p.visualAsset.alt}
+                      title={`Visualisasi Hasil ${p.shortLabel}`}
+                      caption={p.visualAsset.caption}
+                      sourceNote="src/data/models.json"
+                    />
+                  </div>
+                </div>
+              </details>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Unified Comparison Matrix Table -->
+    <div class="comparison-block" data-reveal>
+      <div class="comparison-block__head">
+        <div>
+          <h3 class="heading-sub">Matriks Perbandingan ML vs DL vs TabFM</h3>
+          <p class="text-meta">
+            Seluruh parameter ditampilkan setara. Nilai akan terisi otomatis setelah <code>src/data/models.json</code> diperbarui.
+          </p>
+        </div>
+        <StatusBadge variant={isCompleted ? 'verified' : 'tbd'} label={isCompleted ? 'Skor Aktual' : 'Semua Angka: TBD'} />
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" class="sticky-col">Parameter</th>
+              <th scope="col"><span class="col-swatch col-swatch--ml" aria-hidden="true"></span>ML (tree)</th>
+              <th scope="col"><span class="col-swatch col-swatch--dl" aria-hidden="true"></span>DL (nn)</th>
+              <th scope="col"><span class="col-swatch col-swatch--tabfm" aria-hidden="true"></span>TabFM (tabfm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              comparisonRows.map((row) => (
+                <tr>
+                  <th scope="row" class="sticky-col">{row.label}</th>
+                  {row.values.map((val) => (
+                    <td class="font-mono">{val}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Trade-off Chart Slot (Chart.js) -->
+    <div class="tradeoff-block" data-reveal>
+      <ChartFrame
+        chartId="model-tradeoff-chart"
+        chartKind="model-tradeoff"
+        title="Trade-off Waktu Komputasi vs Performa Prediksi"
+        question="Bagaimana keseimbangan waktu training/inferensi terhadap RMSE dan R² lintas tiga paradigma?"
+        status={isCompleted ? 'ready' : 'tbd'}
+        payload={modelsData}
+        sourceFile="src/data/models.json"
+      >
+        <div slot="controls" class="chart-mode-group" role="group" aria-label="Mode tampilan grafik perbandingan model">
+          <button
+            type="button"
+            class="mode-btn"
+            aria-pressed="true"
+            data-chart-mode-btn="model-tradeoff-chart"
+            data-mode="scatter"
+          >
+            Scatter (Waktu vs RMSE)
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            aria-pressed="false"
+            data-chart-mode-btn="model-tradeoff-chart"
+            data-mode="bar"
+          >
+            Grouped Bar (Metrik)
+          </button>
+        </div>
+
+        <div slot="table" class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Paradigma</th>
+                <th scope="col">Training Time</th>
+                <th scope="col">Inference Time</th>
+                <th scope="col">MAE</th>
+                <th scope="col">RMSE</th>
+                <th scope="col">R²</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                modelsData.paradigms.map((p) => (
+                  <tr>
+                    <th scope="row">{p.name}</th>
+                    <td class="font-mono">{formatSeconds(p.metrics.trainingTimeSec)}</td>
+                    <td class="font-mono">{formatSeconds(p.metrics.inferenceTimeSec)}</td>
+                    <td class="font-mono">{formatMetric(p.metrics.mae)}</td>
+                    <td class="font-mono">{formatMetric(p.metrics.rmse)}</td>
+                    <td class="font-mono">{formatMetric(p.metrics.r2)}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </ChartFrame>
+    </div>
+
+    <NarrativeBridge
+      nextId="evaluation"
+      nextLabel="Bagian 06: Model Evaluation"
+      text="Setelah ketiga paradigma diadu pada lapangan yang sama, saatnya memeriksa diagnostik evaluasi secara objektif untuk menentukan model terpilih."
+    />
+  </div>
+</section>
+
+<style>
+  .battle-hypothesis {
+    margin-bottom: var(--space-8);
+  }
+
+  .paradigm-arena__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .paradigm-arena__tabs {
+    margin-bottom: 0;
+  }
+
+  .paradigm-card {
+    border-top: 3px solid var(--paradigm-color);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .paradigm-card[hidden] {
+    display: none;
+  }
+
+  .paradigm-card__kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .paradigm-card__code {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--paradigm-color);
+  }
+
+  .paradigm-card__name {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .paradigm-card__summary {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .paradigm-card__label {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+
+  .algo-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .algo-list li {
+    font-size: 0.78rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sharp);
+    color: var(--ink-primary);
+  }
+
+  .paradigm-card__metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sharp);
+  }
+
+  .mini-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .mini-metric__k {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .mini-metric__v {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .paradigm-card__details {
+    margin-top: auto;
+  }
+
+  .paradigm-card__expand {
+    padding-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .config-dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .config-dl dt {
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .config-dl dd {
+    margin: 0.15rem 0 0;
+    color: var(--ink-secondary);
+  }
+
+  .paradigm-card__subhead {
+    margin: 0.4rem 0 0.25rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .paradigm-card__notes-group ul {
+    margin: 0 0 0.5rem;
+    padding-left: 1.15rem;
+    color: var(--ink-secondary);
+  }
+
+  .comparison-block {
+    margin-top: var(--space-12);
+  }
+
+  .comparison-block__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .comparison-block__head p {
+    margin: 0.3rem 0 0;
+  }
+
+  .col-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 0.45rem;
+    vertical-align: middle;
+  }
+
+  .col-swatch--ml {
+    background: var(--model-ml);
+  }
+
+  .col-swatch--dl {
+    background: var(--model-dl);
+  }
+
+  .col-swatch--tabfm {
+    background: var(--model-tabfm);
+  }
+
+  .tradeoff-block {
+    margin-top: var(--space-8);
+  }
+
+  .chart-mode-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .mode-btn {
+    min-height: 44px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: var(--bg-paper);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sharp);
+  }
+
+  .mode-btn[aria-pressed='true'] {
+    background: var(--bg-obsidian);
+    color: var(--ink-on-dark);
+    border-color: var(--bg-obsidian);
+  }
+</style>
+

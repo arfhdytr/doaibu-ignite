@@ -1,0 +1,102 @@
+:root {
+  /* Surface & Neutral Palette (WCAG 2.1 AA verified) */
+  --bg-paper: #f6f4ef;
+  --bg-surface: #ffffff;
+  --bg-stone: #eae6dd;
+  --bg-obsidian: #121619;
+  --bg-obsidian-elevated: #1b2126;
+
+  /* Ink / Text Tokens */
+  --ink-primary: #121619;
+  --ink-secondary: #454c52;
+  --ink-muted: #5b6268;
+  --ink-on-stone: #3e454b;
+  --ink-on-dark: #f6f4ef;
+  --ink-on-dark-muted: #c2c8ce;
+
+  /* Borders & Rules (UI Non-Text >= 3.0:1 verified) */
+  --border-subtle: #8c887e;
+  --border-hairline: #d4cfc3;
+  --border-strong: #6e6b63;
+  --border-on-dark: #384149;
+
+  /* Primary Editorial Accent (Signal Vermilion / High Risk) */
+  --accent-risk: #b82e1a;
+  --accent-risk-hover: #992514;
+  --accent-risk-dark: #f06a54;
+  --accent-risk-tint: #f8e9e6;
+
+  /* Comparative Model Paradigm Palette (Equal Visual Weight, Colorblind-Safe) */
+  --model-ml: #1d4e89;
+  --model-ml-tint: #eaf1f8;
+  --model-dl: #17665e;
+  --model-dl-tint: #e8f3f1;
+  --model-tabfm: #8f510d;
+  --model-tabfm-tint: #f6efe5;
+
+  /* Honest Status Tokens */
+  --status-tbd-bg: #efece4;
+  --status-tbd-ink: #3e454b;
+  --status-verified-bg: #e7f0ee;
+  --status-verified-ink: #17665e;
+  --status-hypothesis-bg: #edf1f7;
+  --status-hypothesis-ink: #1d4e89;
+
+  /* Typography Families */
+  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale (rem-based for 200% zoom compliance) */
+  --text-hero: clamp(2.35rem, 5.2vw, 4.75rem);
+  --text-h2: clamp(1.85rem, 3.2vw, 3.1rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.65rem);
+  --text-lead: clamp(1.08rem, 1.35vw, 1.3rem);
+  --text-body: clamp(1rem, 1.05vw, 1.0625rem);
+  --text-meta: 0.875rem;
+  --text-stat: clamp(2rem, 3.5vw, 3.5rem);
+
+  /* Layout & Spacing */
+  --container-wide: 1240px;
+  --container-prose: 720px;
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --nav-height: 56px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --section-py: clamp(3.5rem, 7vw, 7.25rem);
+  --section-py-lg: clamp(4.25rem, 8.5vw, 9rem);
+
+  /* Radii (Intentional Hierarchy) */
+  --radius-sharp: 2px;
+  --radius-card: 6px;
+  --radius-pill: 999px;
+
+  /* Selective Elevation (Dose-Capped) */
+  --shadow-nav: 0 2px 12px rgba(18, 22, 25, 0.08);
+  --shadow-drawer: -8px 0 28px rgba(18, 22, 25, 0.22);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-rail: 30;
+  --z-nav: 40;
+  --z-drawer: 60;
+  --z-skip: 100;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --nav-height: 52px;
+    --section-py: 3rem;
+    --section-py-lg: 3.75rem;
+  }
+}
+

@@ -1,0 +1,112 @@
+---
+import { CHAPTERS } from '../../data/site';
+---
+
+<nav class="side-rail" aria-label="Indikator bab halaman">
+  <ol class="side-rail__list">
+    {
+      CHAPTERS.map((chapter, index) => (
+        <li class="side-rail__item">
+          <a
+            href={`#${chapter.id}`}
+            class:list={['side-rail__link', index === 0 && 'is-active']}
+            data-rail-link={chapter.id}
+            aria-label={`Bab ${chapter.number}: ${chapter.title}`}
+          >
+            <span class="side-rail__tooltip">{chapter.shortLabel}</span>
+            <span class="side-rail__num font-mono">{chapter.number}</span>
+            <span class="side-rail__tick" aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .side-rail {
+    display: none;
+  }
+
+  @media (min-width: 1280px) {
+    .side-rail {
+      display: block;
+      position: fixed;
+      top: 50%;
+      right: 1rem;
+      transform: translateY(-50%);
+      z-index: var(--z-rail);
+    }
+
+    .side-rail__list {
+      list-style: none;
+      margin: 0;
+      padding: 0.45rem 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      background: rgba(246, 244, 239, 0.88);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sharp);
+    }
+
+    .side-rail__link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+      min-height: 36px;
+      padding: 0 0.35rem;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      transition: color 0.15s ease;
+    }
+
+    .side-rail__tick {
+      width: 10px;
+      height: 2px;
+      background: var(--border-subtle);
+      transition: width 0.18s ease, background-color 0.18s ease;
+    }
+
+    .side-rail__link:hover,
+    .side-rail__link:focus-visible {
+      color: var(--ink-primary);
+    }
+
+    .side-rail__link.is-active {
+      color: var(--accent-risk);
+      font-weight: 600;
+    }
+
+    .side-rail__link.is-active .side-rail__tick {
+      width: 18px;
+      background: var(--accent-risk);
+    }
+
+    .side-rail__tooltip {
+      position: absolute;
+      right: calc(100% + 0.6rem);
+      padding: 0.25rem 0.55rem;
+      background: var(--bg-obsidian);
+      color: var(--ink-on-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: var(--radius-sharp);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .side-rail__link:hover .side-rail__tooltip,
+    .side-rail__link:focus-visible .side-rail__tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+</style>
+

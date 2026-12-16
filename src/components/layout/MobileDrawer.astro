@@ -1,0 +1,167 @@
+---
+import { CHAPTERS } from '../../data/site';
+---
+
+<div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+<aside
+  id="chapter-drawer"
+  class="chapter-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="chapter-drawer-title"
+  data-drawer-panel
+  hidden
+>
+  <div class="chapter-drawer__header">
+    <div>
+      <p class="chapter-drawer__eyebrow font-mono">IGNITE 2026</p>
+      <h2 id="chapter-drawer-title" class="chapter-drawer__heading font-serif">Daftar Bab WebStory</h2>
+    </div>
+    <button type="button" class="chapter-drawer__close" data-drawer-close aria-label="Tutup daftar bab">
+      <span>Tutup</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <line x1="3" y1="3" x2="13" y2="13" stroke="currentColor" stroke-width="1.6" />
+        <line x1="13" y1="3" x2="3" y2="13" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+    </button>
+  </div>
+
+  <nav aria-label="Daftar lengkap 8 bab">
+    <ol class="chapter-drawer__list">
+      {
+        CHAPTERS.map((chapter) => (
+          <li>
+            <a href={`#${chapter.id}`} class="chapter-drawer__link" data-drawer-link={chapter.id}>
+              <span class="chapter-drawer__num font-mono">{chapter.number}</span>
+              <span class="chapter-drawer__text">
+                <span class="chapter-drawer__short">{chapter.shortLabel}</span>
+                <span class="chapter-drawer__title">{chapter.title}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+</aside>
+
+<style>
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-drawer) - 1);
+    background: rgba(18, 22, 25, 0.56);
+  }
+
+  .chapter-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(380px, 100vw);
+    z-index: var(--z-drawer);
+    background: var(--bg-paper);
+    color: var(--ink-primary);
+    border-left: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-drawer);
+    padding: 1.25rem;
+    overflow-y: auto;
+  }
+
+  .chapter-drawer__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+    margin-bottom: 1rem;
+  }
+
+  .chapter-drawer__eyebrow {
+    margin: 0 0 0.25rem;
+    font-size: 0.78rem;
+    color: var(--accent-risk);
+    letter-spacing: 0.05em;
+  }
+
+  .chapter-drawer__heading {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .chapter-drawer__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sharp);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .chapter-drawer__close:hover {
+    background: var(--bg-stone);
+  }
+
+  .chapter-drawer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .chapter-drawer__link {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+    min-height: 48px;
+    padding: 0.7rem 0.75rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sharp);
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .chapter-drawer__link:hover,
+  .chapter-drawer__link.is-active {
+    background: var(--bg-surface);
+    border-color: var(--border-subtle);
+  }
+
+  .chapter-drawer__num {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent-risk);
+    padding-top: 0.1rem;
+  }
+
+  .chapter-drawer__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .chapter-drawer__short {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.03em;
+  }
+
+  .chapter-drawer__title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.35;
+  }
+</style>
+

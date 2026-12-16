@@ -1,0 +1,475 @@
+---
+import SectionHeader from '../storytelling/SectionHeader.astro';
+import NarrativeBridge from '../storytelling/NarrativeBridge.astro';
+import CalloutBox from '../ui/CalloutBox.astro';
+import FigureFrame from '../ui/FigureFrame.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import {
+  DATASET_OVERVIEW,
+  FEATURE_CLUSTERS,
+  DATASET_FEATURES,
+  DATA_QUALITY_SCORECARD,
+  EDA_TABS,
+} from '../../data/dataset';
+---
+
+<section
+  id="data"
+  class="section-band surface-white rule-top"
+  data-chapter="data"
+  data-chapter-num="03"
+  data-chapter-label="Data"
+>
+  <div class="container has-rail-clearance">
+    <SectionHeader
+      number="03"
+      label="Know the Data"
+      title="Memahami Karakteristik Dunia Kerja"
+      lead="Bedah struktur 40.000 profil pekerjaan, 24 fitur prediktor, pemeriksaan kualitas data, dan rancangan Exploratory Data Analysis dari Notebook 01."
+    />
+
+    <!-- Verified Dataset Summary Strip -->
+    <div class="overview-strip" data-reveal>
+      {
+        DATASET_OVERVIEW.map((item) => (
+          <div class="overview-strip__cell">
+            <span class="stat-figure overview-strip__val">{item.value}</span>
+            <span class="overview-strip__label">{item.label}</span>
+            <span class="text-meta">{item.sub}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Train / Test Ratio Bar -->
+    <div class="split-bar-block" data-reveal>
+      <div class="split-bar-block__head">
+        <span class="font-mono text-meta">PROPORSI DATASET KOMPETISI</span>
+        <StatusBadge variant="verified" label="Terverifikasi dari Guidebook & Notebook 01" />
+      </div>
+      <div class="split-bar" role="img" aria-label="80 persen data training (32.000 baris) dan 20 persen data testing (8.000 baris)">
+        <div class="split-bar__train font-mono">Train · 32.000 (80%)</div>
+        <div class="split-bar__test font-mono">Test · 8.000 (20%)</div>
+      </div>
+    </div>
+
+    <!-- Interactive Feature Taxonomy Explorer -->
+    <div class="subsection" data-feature-explorer>
+      <div class="subsection__head">
+        <div>
+          <h3 class="heading-sub">Kamus 24 Fitur Prediktor (4 Klaster Tematik)</h3>
+          <p class="text-meta">
+            Diambil langsung dari kamus data <code>Input Data-Preprocessing.ipynb</code> Sel 1.2 (di luar kolom <code>ID</code> dan target <code>automation_risk_score</code>).
+          </p>
+        </div>
+        <p class="font-mono text-meta" data-feature-count aria-live="polite">Menampilkan 24 dari 24 fitur</p>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Filter klaster fitur dataset">
+        {
+          FEATURE_CLUSTERS.map((cluster, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class="tab-btn"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-feature-filter={cluster.id}
+            >
+              <span>{cluster.label}</span>
+              <span class="font-mono tab-count">{cluster.count}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="feature-grid">
+        {
+          DATASET_FEATURES.map((feat) => (
+            <article class="feature-card" data-feature-card data-cluster={feat.cluster}>
+              <div class="feature-card__top">
+                <code class="feature-card__name">{feat.name}</code>
+                <span class="feature-card__kind font-mono">{feat.kind}</span>
+              </div>
+              <p class="feature-card__desc">{feat.description}</p>
+              {feat.note && <p class="feature-card__note">{feat.note}</p>}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Crucial Data Integrity Callout -->
+    <div class="subsection" data-reveal>
+      <CalloutBox
+        title='Temuan Integritas Data: Nilai "None" pada ai_tool_availability Bukan Data Hilang'
+        badgeLabel="Terverifikasi · Notebook 01 Sel 1.1 & 1.3"
+        badgeVariant="verified"
+      >
+        <p>
+          Pembacaan CSV standar di pandas (<code>pd.read_csv</code> default) secara otomatis mengubah teks <code>"None"</code> menjadi <code>NaN</code>. Pada dataset IGNITE 2026, <code>"None"</code> pada kolom <code>ai_tool_availability</code> merupakan <strong>kategori sah</strong> yang menandakan belum tersedianya alat AI di bidang tersebut.
+        </p>
+        <p>
+          Oleh karena itu, seluruh pembacaan data di notebook tim menerapkan <code>keep_default_na=False, na_values=[""]</code> sehingga tidak terjadi imputasi keliru. Proporsi eksak kategori <code>"None"</code> pada train dan test berstatus <strong>TBD</strong> hingga log output Kaggle diekspor.
+        </p>
+      </CalloutBox>
+    </div>
+
+    <!-- Data Quality Scorecard -->
+    <div class="subsection" data-reveal>
+      <div class="subsection__head">
+        <div>
+          <h3 class="heading-sub">Data Quality Scorecard</h3>
+          <p class="text-meta">
+            Tujuh pemeriksaan kualitas data sesuai Notebook 01 Sel 2.1 dan Sel 2.8. Nilai hasil komputasi yang belum diekspor dari Kaggle ditandai tegas sebagai <code>TBD</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" class="sticky-col">Pemeriksaan</th>
+              <th scope="col">Metode di Notebook</th>
+              <th scope="col">Hasil Output</th>
+              <th scope="col">Keputusan / Tindakan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              DATA_QUALITY_SCORECARD.map((row) => (
+                <tr>
+                  <th scope="row" class="sticky-col">
+                    <div>{row.check}</div>
+                    <div class="scorecard-status font-mono">{row.statusLabel}</div>
+                  </th>
+                  <td><code>{row.method}</code></td>
+                  <td class="font-mono">{row.resultValue}</td>
+                  <td>{row.action}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EDA Deep Dive 4 Tabs -->
+    <div class="subsection" data-tab-group="eda" data-reveal>
+      <div class="subsection__head">
+        <div>
+          <h3 class="heading-sub">Eksplorasi Data (EDA) & Pengujian Hipotesis Awal</h3>
+          <p class="text-meta">
+            Seluruh kode analisis telah dirancang di Notebook 01 (Sel 2.2 hingga 2.8); hasil grafik dan angka statistik siap masuk pada slot di bawah setelah ekspor output Kaggle.
+          </p>
+        </div>
+        <StatusBadge variant="tbd" label="Output Plot & Angka: TBD" />
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Kategori Exploratory Data Analysis">
+        {
+          EDA_TABS.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              class="tab-btn"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${tab.id}`}
+              data-tab-trigger={tab.id}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        EDA_TABS.map((tab, idx) => (
+          <div
+            id={`panel-${tab.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${tab.id}`}
+            class="tab-panel eda-panel"
+            data-tab-panel={tab.id}
+            hidden={idx !== 0}
+          >
+            <div class="eda-panel__grid">
+              <FigureFrame
+                src={tab.figurePath}
+                alt={tab.figureAlt}
+                title={tab.heading}
+                caption={tab.methodology}
+                sourceNote={tab.notebookRef}
+                expectedItems={tab.expectedArtifacts}
+              />
+
+              <div class="editorial-card eda-panel__notes">
+                <p class="font-mono eda-panel__ref">{tab.notebookRef}</p>
+                <h4 class="eda-panel__notes-title">Fokus Pemeriksaan</h4>
+                <p class="eda-panel__method">{tab.methodology}</p>
+                <h4 class="eda-panel__notes-title">Catatan Metodologis</h4>
+                <ul class="eda-panel__list">
+                  {tab.summaryPoints.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <NarrativeBridge
+      nextId="preparation"
+      nextLabel="Bagian 04: Data Preparation"
+      text="Karakteristik data campuran (4 kategorikal + 20 numerik beda skala) menuntut arsitektur preprocessing paralel yang adil sebelum pemodelan dimulai."
+    />
+  </div>
+</section>
+
+<style>
+  .overview-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    margin-bottom: var(--space-8);
+  }
+
+  .overview-strip__cell {
+    padding: var(--space-6) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    border-right: 1px solid var(--border-hairline);
+  }
+
+  .overview-strip__cell:last-child {
+    border-right: none;
+  }
+
+  .overview-strip__val {
+    color: var(--ink-primary);
+  }
+
+  .overview-strip__label {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .split-bar-block {
+    margin-bottom: var(--space-12);
+  }
+
+  .split-bar-block__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .split-bar {
+    display: flex;
+    width: 100%;
+    height: 44px;
+    border-radius: var(--radius-sharp);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+  }
+
+  .split-bar__train {
+    width: 80%;
+    background: var(--model-ml);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding-inline: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .split-bar__test {
+    width: 20%;
+    background: var(--model-dl);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .subsection {
+    margin-top: var(--space-12);
+  }
+
+  .subsection__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .subsection__head p {
+    margin: 0.3rem 0 0;
+  }
+
+  .tab-count {
+    font-size: 0.78rem;
+    opacity: 0.85;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .feature-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .feature-card[hidden] {
+    display: none;
+  }
+
+  .feature-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+  }
+
+  .feature-card__name {
+    font-weight: 500;
+    color: var(--ink-primary);
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+
+  .feature-card__kind {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .feature-card__desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .feature-card__note {
+    margin: 0.2rem 0 0;
+    padding-top: 0.4rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent-risk);
+  }
+
+  .scorecard-status {
+    margin-top: 0.25rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .eda-panel__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .eda-panel__ref {
+    margin: 0 0 0.75rem;
+    font-size: 0.78rem;
+    color: var(--accent-risk);
+  }
+
+  .eda-panel__notes-title {
+    margin: 0 0 0.45rem;
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .eda-panel__method {
+    margin: 0 0 1.15rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .eda-panel__list {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .eda-panel__list li + li {
+    margin-top: 0.45rem;
+  }
+
+  @media (max-width: 1023px) {
+    .overview-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .overview-strip__cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .overview-strip__cell:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .eda-panel__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .overview-strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .overview-strip__cell {
+      border-right: none;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: var(--space-4) 0;
+    }
+
+    .overview-strip__cell:last-child {
+      border-bottom: none;
+    }
+
+    .feature-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .split-bar__train {
+      font-size: 0.78rem;
+      padding-inline: 0.65rem;
+    }
+
+    .split-bar__test {
+      font-size: 0.74rem;
+    }
+  }
+</style>
+

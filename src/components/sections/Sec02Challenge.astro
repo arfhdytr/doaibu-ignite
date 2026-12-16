@@ -1,0 +1,338 @@
+---
+import SectionHeader from '../storytelling/SectionHeader.astro';
+import NarrativeBridge from '../storytelling/NarrativeBridge.astro';
+import { CHALLENGE_BEATS } from '../../data/challenge';
+---
+
+<section
+  id="challenge"
+  class="section-band section-band--lg surface-paper"
+  data-chapter="challenge"
+  data-chapter-num="02"
+  data-chapter-label="Tantangan"
+>
+  <div class="container has-rail-clearance">
+    <SectionHeader
+      number="02"
+      label="The Challenge"
+      title="Ketika AI Mengubah Dunia Kerja"
+      lead="Mengapa memprediksi tingkat risiko otomatisasi menjadi prasyarat utama sebelum pemerintah merancang Program Reskilling Nasional 2030."
+    />
+
+    <div class="scrolly-layout" data-scrolly-group="challenge">
+      <div class="scrolly-steps">
+        {
+          CHALLENGE_BEATS.map((beat, idx) => (
+            <article
+              class:list={['scrolly-step', idx === 0 && 'is-active']}
+              data-scrolly-step={beat.step}
+            >
+              <div class="scrolly-step__mobile-stat">
+                <span class="stat-figure">{beat.metricValue}</span>
+                <span class="text-meta">{beat.metricLabel}</span>
+              </div>
+              <p class="scrolly-step__kicker font-mono">{beat.kicker}</p>
+              <h3 class="heading-sub scrolly-step__title">{beat.title}</h3>
+              <p class="scrolly-step__body">{beat.body}</p>
+              <p class="scrolly-step__mobile-caption text-meta">{beat.visualCaption}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="scrolly-stage-col">
+        <div class="scrolly-stage" aria-live="polite">
+          <div class="scrolly-stage__head">
+            <span class="font-mono scrolly-stage__label">RINGKASAN KONTEKS</span>
+            <div class="scrolly-stage__stepper" role="group" aria-label="Pilih tahap narasi tantangan">
+              {
+                CHALLENGE_BEATS.map((beat, idx) => (
+                  <button
+                    type="button"
+                    class:list={['step-pill font-mono', idx === 0 && 'is-active']}
+                    data-scrolly-jump={beat.step}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    0{beat.step}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="scrolly-stage__panels">
+            <!-- State 1: Horizon 2030 -->
+            <div class="stage-panel is-active" data-scrolly-visual="1">
+              <p class="stage-panel__stat stat-figure">2030</p>
+              <p class="stage-panel__metric-label">Horizon Transformasi Tenaga Kerja Indonesia</p>
+              <svg viewBox="0 0 420 160" fill="none" class="stage-svg" aria-hidden="true">
+                <rect x="16" y="26" width="176" height="96" rx="4" fill="#EAE6DD" stroke="#8C887E" />
+                <text x="30" y="54" fill="#121619" font-size="13" font-weight="700" font-family="Plus Jakarta Sans">Tugas Rutin & Terpola</text>
+                <text x="30" y="76" fill="#454C52" font-size="11.5" font-family="Plus Jakarta Sans">Administrasi, entri, analisis</text>
+                <text x="30" y="94" fill="#454C52" font-size="11.5" font-family="Plus Jakarta Sans">berbasis aturan baku</text>
+                <line x1="196" y1="74" x2="226" y2="74" stroke="#B82E1A" stroke-width="2" />
+                <path d="M220 68l7 6-7 6" stroke="#B82E1A" stroke-width="2" />
+                <rect x="230" y="26" width="174" height="96" rx="4" fill="#F8E9E6" stroke="#B82E1A" />
+                <text x="244" y="54" fill="#B82E1A" font-size="13" font-weight="700" font-family="Plus Jakarta Sans">Tekanan Otomatisasi</text>
+                <text x="244" y="76" fill="#454C52" font-size="11.5" font-family="Plus Jakarta Sans">Dipercepat oleh kematangan</text>
+                <text x="244" y="94" fill="#454C52" font-size="11.5" font-family="Plus Jakarta Sans">alat AI di lintas sektor</text>
+              </svg>
+              <p class="stage-panel__caption">{CHALLENGE_BEATS[0].visualCaption}</p>
+            </div>
+
+            <!-- State 2: 24 Characteristics -->
+            <div class="stage-panel" data-scrolly-visual="2" hidden>
+              <p class="stage-panel__stat stat-figure">24</p>
+              <p class="stage-panel__metric-label">Karakteristik Multi-Dimensi per Posisi Kerja</p>
+              <svg viewBox="0 0 420 160" fill="none" class="stage-svg" aria-hidden="true">
+                <rect x="16" y="16" width="184" height="58" rx="4" fill="#FFFFFF" stroke="#1D4E89" />
+                <text x="28" y="40" fill="#1D4E89" font-size="12" font-weight="700" font-family="Plus Jakarta Sans">Identitas & Kualifikasi (5)</text>
+                <text x="28" y="59" fill="#454C52" font-size="10.5" font-family="IBM Plex Mono">role · sector · education</text>
+
+                <rect x="220" y="16" width="184" height="58" rx="4" fill="#FFFFFF" stroke="#17665E" />
+                <text x="232" y="40" fill="#17665E" font-size="12" font-weight="700" font-family="Plus Jakarta Sans">Tugas & Human Skills (7)</text>
+                <text x="232" y="59" fill="#454C52" font-size="10.5" font-family="IBM Plex Mono">repetition · creativity · social</text>
+
+                <rect x="16" y="88" width="184" height="58" rx="4" fill="#FFFFFF" stroke="#B82E1A" />
+                <text x="28" y="112" fill="#B82E1A" font-size="12" font-weight="700" font-family="Plus Jakarta Sans">Eksposur & Alat AI (5)</text>
+                <text x="28" y="131" fill="#454C52" font-size="10.5" font-family="IBM Plex Mono">maturity · automatable · dep</text>
+
+                <rect x="220" y="88" width="184" height="58" rx="4" fill="#FFFFFF" stroke="#8F510D" />
+                <text x="232" y="112" fill="#8F510D" font-size="12" font-weight="700" font-family="Plus Jakarta Sans">Ekonomi & Regulasi (7)</text>
+                <text x="232" y="131" fill="#454C52" font-size="10.5" font-family="IBM Plex Mono">salary · regulation · ethical</text>
+              </svg>
+              <p class="stage-panel__caption">{CHALLENGE_BEATS[1].visualCaption}</p>
+            </div>
+
+            <!-- State 3: 40,000 profiles -->
+            <div class="stage-panel" data-scrolly-visual="3" hidden>
+              <p class="stage-panel__stat stat-figure">40.000</p>
+              <p class="stage-panel__metric-label">Profil Pekerjaan untuk Dipetakan Risikonya</p>
+              <svg viewBox="0 0 420 160" fill="none" class="stage-svg" aria-hidden="true">
+                <rect x="16" y="34" width="388" height="24" rx="2" fill="#EAE6DD" />
+                <rect x="16" y="34" width="310" height="24" rx="2" fill="#1D4E89" />
+                <rect x="328" y="34" width="76" height="24" rx="2" fill="#17665E" />
+                <text x="24" y="50" fill="#FFFFFF" font-size="11" font-family="IBM Plex Mono">32.000 Train (80%)</text>
+                <text x="334" y="50" fill="#FFFFFF" font-size="10.5" font-family="IBM Plex Mono">8.000 Test</text>
+
+                <line x1="16" y1="98" x2="404" y2="98" stroke="#6E6B63" stroke-width="1.5" />
+                <circle cx="80" cy="98" r="6" fill="#17665E" />
+                <circle cx="210" cy="98" r="6" fill="#8F510D" />
+                <circle cx="348" cy="98" r="7" fill="#B82E1A" />
+                <text x="80" y="124" text-anchor="middle" fill="#454C52" font-size="10.5" font-family="Plus Jakarta Sans">Risiko Rendah</text>
+                <text x="210" y="124" text-anchor="middle" fill="#454C52" font-size="10.5" font-family="Plus Jakarta Sans">Risiko Menengah</text>
+                <text x="348" y="124" text-anchor="middle" fill="#B82E1A" font-weight="700" font-size="10.5" font-family="Plus Jakarta Sans">Prioritas Reskilling</text>
+              </svg>
+              <p class="stage-panel__caption">{CHALLENGE_BEATS[2].visualCaption}</p>
+            </div>
+
+            <!-- State 4: Budget constraint -->
+            <div class="stage-panel" data-scrolly-visual="4" hidden>
+              <p class="stage-panel__stat stat-figure">0.00 - 1.00</p>
+              <p class="stage-panel__metric-label">Prioritisasi Anggaran Berbasis Skor Prediksi</p>
+              <svg viewBox="0 0 420 160" fill="none" class="stage-svg" aria-hidden="true">
+                <text x="16" y="30" fill="#5B6268" font-size="11.5" font-weight="600" font-family="Plus Jakarta Sans">Tanpa Model Prediktif (Alokasi Merata / Kurang Tepat Sasaran)</text>
+                <rect x="16" y="40" width="90" height="22" fill="#D4CFC3" />
+                <rect x="114" y="40" width="90" height="22" fill="#D4CFC3" />
+                <rect x="212" y="40" width="90" height="22" fill="#D4CFC3" />
+                <rect x="310" y="40" width="90" height="22" fill="#D4CFC3" />
+
+                <text x="16" y="96" fill="#121619" font-size="11.5" font-weight="700" font-family="Plus Jakarta Sans">Dengan Prediksi automation_risk_score (Fokus Risiko Tinggi)</text>
+                <rect x="16" y="106" width="38" height="24" fill="#EAE6DD" stroke="#8C887E" />
+                <rect x="62" y="106" width="84" height="24" fill="#8F510D" />
+                <rect x="154" y="106" width="246" height="24" fill="#B82E1A" />
+                <text x="277" y="122" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="IBM Plex Mono">Alokasi Prioritas Reskilling</text>
+              </svg>
+              <p class="stage-panel__caption">{CHALLENGE_BEATS[3].visualCaption}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <NarrativeBridge
+      nextId="data"
+      nextLabel="Bagian 03: Know the Data"
+      text="Untuk memprioritaskan anggaran secara akurat, langkah pertama adalah membedah anatomi 40.000 profil pekerjaan dan 24 fitur pembentuknya."
+    />
+  </div>
+</section>
+
+<style>
+  .scrolly-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .scrolly-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .scrolly-step {
+    padding: var(--space-6);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  @media (min-width: 1024px) {
+    .scrolly-steps {
+      gap: 3.25rem;
+      padding-bottom: 3rem;
+    }
+
+    .scrolly-step {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0.78;
+    }
+
+    .scrolly-step.is-active {
+      opacity: 1;
+      border-color: var(--ink-primary);
+    }
+  }
+
+  .scrolly-step__mobile-stat {
+    display: none;
+  }
+
+  .scrolly-step__mobile-caption {
+    display: none;
+  }
+
+  .scrolly-step__kicker {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    color: var(--accent-risk);
+  }
+
+  .scrolly-step__title {
+    margin: 0 0 0.75rem;
+  }
+
+  .scrolly-step__body {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+
+  .scrolly-stage-col {
+    position: sticky;
+    top: calc(var(--nav-height) + 28px);
+  }
+
+  .scrolly-stage {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+    max-height: calc(100svh - 112px);
+    overflow-y: auto;
+  }
+
+  .scrolly-stage__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .scrolly-stage__label {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .scrolly-stage__stepper {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .step-pill {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-paper);
+    color: var(--ink-secondary);
+    border-radius: var(--radius-sharp);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .step-pill.is-active {
+    background: var(--bg-obsidian);
+    color: var(--ink-on-dark);
+    border-color: var(--bg-obsidian);
+  }
+
+  .stage-panel__stat {
+    margin: 0 0 0.35rem;
+    color: var(--accent-risk);
+  }
+
+  .stage-panel__metric-label {
+    margin: 0 0 1.25rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .stage-svg {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  .stage-panel__caption {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  @media (max-width: 1023px) {
+    .scrolly-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .scrolly-stage-col {
+      display: none;
+    }
+
+    .scrolly-step {
+      padding: var(--space-4);
+    }
+
+    .scrolly-step__mobile-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .scrolly-step__mobile-stat .stat-figure {
+      color: var(--accent-risk);
+    }
+
+    .scrolly-step__mobile-caption {
+      display: block;
+      margin: 0.75rem 0 0;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-hairline);
+    }
+  }
+</style>
+

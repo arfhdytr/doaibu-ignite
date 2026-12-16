@@ -1,0 +1,230 @@
+---
+import { CHAPTERS } from '../../data/site';
+
+const quickChapters = CHAPTERS.filter((chapter) => chapter.quickNav);
+---
+
+<header class="top-nav" data-top-nav>
+  <div class="container top-nav__inner">
+    <a href="#hero" class="top-nav__brand" aria-label="Kembali ke pembuka WebStory IGNITE 2026">
+      <span class="top-nav__brand-mark font-mono">IGNITE 2026</span>
+      <span class="top-nav__brand-sub">Indonesia 2030</span>
+    </a>
+
+    <div class="top-nav__active" aria-live="polite">
+      <span class="top-nav__active-num font-mono" data-active-chapter-num>01</span>
+      <span class="top-nav__active-sep" aria-hidden="true">/ 08</span>
+      <span class="top-nav__active-title" data-active-chapter-title>Hero</span>
+    </div>
+
+    <nav class="top-nav__actions" aria-label="Navigasi cepat bab">
+      <ul class="top-nav__quick-list">
+        {
+          quickChapters.map((item) => (
+            <li>
+              <a href={`#${item.id}`} class="top-nav__quick-link" data-nav-link={item.id}>
+                {item.shortLabel}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <button
+        type="button"
+        class="top-nav__menu-btn"
+        aria-expanded="false"
+        aria-controls="chapter-drawer"
+        data-drawer-open
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <line x1="2" y1="4.5" x2="16" y2="4.5" stroke="currentColor" stroke-width="1.6" />
+          <line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="1.6" />
+          <line x1="2" y1="13.5" x2="16" y2="13.5" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+        <span class="top-nav__menu-label-desktop">Daftar Bab</span>
+        <span class="top-nav__menu-label-mobile">Bab</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="top-nav__progress-track" aria-hidden="true">
+    <div class="top-nav__progress-bar" data-reading-progress></div>
+  </div>
+</header>
+
+<style>
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    height: var(--nav-height);
+    background-color: rgba(246, 244, 239, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-nav);
+  }
+
+  .top-nav__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .top-nav__brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    text-decoration: none;
+    min-height: 44px;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .top-nav__brand-mark {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent-risk);
+    letter-spacing: 0.04em;
+  }
+
+  .top-nav__brand-sub {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .top-nav__active {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+    min-width: 0;
+  }
+
+  .top-nav__active-num {
+    color: var(--accent-risk);
+    font-weight: 500;
+  }
+
+  .top-nav__active-sep {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .top-nav__active-title {
+    font-weight: 600;
+    color: var(--ink-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 180px;
+  }
+
+  .top-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .top-nav__quick-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .top-nav__quick-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .top-nav__quick-link:hover,
+  .top-nav__quick-link.is-active {
+    color: var(--ink-primary);
+    border-bottom-color: var(--accent-risk);
+  }
+
+  .top-nav__menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 0.85rem;
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sharp);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+  }
+
+  .top-nav__menu-btn:hover {
+    background: var(--bg-stone);
+  }
+
+  .top-nav__menu-label-mobile {
+    display: none;
+  }
+
+  .top-nav__progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .top-nav__progress-bar {
+    width: 100%;
+    height: 100%;
+    background: var(--accent-risk);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  @media (max-width: 1023px) {
+    .top-nav__quick-list {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .top-nav__brand-sub {
+      display: none;
+    }
+
+    .top-nav__active-title {
+      max-width: 110px;
+    }
+
+    .top-nav__menu-label-desktop {
+      display: none;
+    }
+
+    .top-nav__menu-label-mobile {
+      display: inline;
+    }
+  }
+</style>
+
